@@ -8,6 +8,10 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 | 2026-10-09 | Asked for planning files, a dated daily log and AI log, and a checklist broken into tasks of at most one hour so I could do the work and learn it myself. | I needed small steps and did not want a ready-made assignment to submit. | Received planning templates and short-session focus suggestions; a second review further split complex tasks and clarified checkpoint, BPC, test isolation, vocabulary analysis, and resumable training. | I use the templates as workflow aids; I will do the coding, experimental choices, result checks, and conclusions myself. | I checked the requirements against the assignment; no experimental outputs were generated or treated as evidence. | `README.md`; `01_checklist.md`–`05_checkpoint_template.md` |
 | 2026-10-09 | Asked for faithful English versions of the reviewed Persian planning files, with GitHub-friendly filenames. | The assignment and its submitted report/log must be in English, while I want to retain the Persian copies for personal use. | The Persian planning documents were translated into English, with their task sequence, dates, and session durations preserved. | The English files are intended as GitHub-ready planning documents; they do not contain model code or experimental results. | I will review the English wording and confirm that it matches the Persian originals before using it. | All six files in this English folder |
 
+| 2026-10-09 | Asked AI to clarify the repository structure, including which folders to create and what to include in .gitignore. | To organize the project files for GitHub. | Received suggestions for project folders and .gitignore entries. | Used the suggestions to set up the folders and .gitignore. | Checked that the project files were visible on GitHub. | Repository structure and .gitignore |
+
+
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.
