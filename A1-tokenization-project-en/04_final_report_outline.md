@@ -1,0 +1,110 @@
+# Final Report Outline — A1 Tokenization
+
+> This is a writing guide. Complete the analytical sections with your actual results and your own explanations. Do not enter numbers until they come from your experiment. The submitted report must be in English.
+
+## Title and abstract
+- Experimental question:
+- Three tokenization conditions and languages:
+- Most important actual result:
+
+## 1. Introduction and questions
+- Why might the number/type of tokens matter?
+- Research question and predictions recorded before running experiments:
+- The checkpoint template is in `05_checkpoint_template.md`; refer in the final analysis to the version that records your preliminary observations.
+
+## 2. Data and methods
+### Data
+- Source and splits:
+- Amount used and any subsampling:
+- How validation/test leakage was prevented:
+
+### Tokenizers
+- Character-tokenizer definition and UNK policy:
+- BPE library/method, vocabulary sizes, and rationale:
+- Data used to train the tokenizers:
+
+### Models and training
+- Shared architecture:
+- Were input/output embeddings tied? If so, how did parameter counting avoid counting shared weights twice?
+- Vocabulary-dependent embedding/output size differences:
+- Training-control policy and rationale:
+- One limitation of that policy:
+- Optimizer, LR, batch size, context, dropout, seed, updates/epochs:
+- Hardware and confirmation of GPU use:
+- Failed runs or changes and why:
+
+## 3. Tokenization results
+| Language | Tokenizer | Vocabulary size | Total validation tokens | Tokens/sentence | Unicode characters/token |
+|---|---|---:|---:|---:|---:|
+| | | | | | |
+
+- One English example tokenized by each method:
+- One Turkish example tokenized by each method:
+- One Chinese example tokenized by each method:
+- Patterns and possible interpretations:
+
+## 4. Model results
+- Parameters: total / input embedding / output vocabulary layer for each model.
+- Training/validation loss curves:
+- Exact loss and BPC definition: NLL in bits divided by the number of Unicode code points in the original text. State whether spaces were counted and whether EOS was included in the numerator; exclude padding from loss.
+- Was overall BPC calculated as total bits divided by total characters? State any alternative clearly.
+- Overall and per-language BPC:
+
+| Model / tokenizer | English BPC | Turkish BPC | Chinese BPC | Overall |
+|---|---:|---:|---:|---:|
+| character | | | | |
+| small BPE | | | | |
+| large BPE | | | | |
+
+## 5. Return to predictions and checkpoint
+For at least two hypotheses/questions:
+1. What did I expect?
+2. Which number, figure, or example is the relevant evidence?
+3. Did the result support or contradict the expectation?
+4. What may explain it, and what is not established?
+
+## 6. Allocation of the shared vocabulary
+- Method for assigning tokens to a language or the shared category: count each token's occurrences in the training text of each language and define the classification threshold before interpreting the results.
+- How were special tokens and byte-level tokens handled?
+- Statistics for each BPE vocabulary and comparison by size:
+- Informative examples:
+- Do the patterns help explain token-count differences? Be cautious:
+
+## 7. Analysis of one selected pattern
+- Pattern selected from the checkpoint:
+- At least two types of evidence considered together:
+- My interpretation:
+- Limitation or alternative explanation:
+
+## 8. Error analysis
+| Test sentence / ID | Language | Tokenizations | Model score / loss contribution | Observation |
+|---|---|---|---|---|
+| | | | | |
+
+- For sentence comparisons, report a score per Unicode character (for example, sentence BPC); raw token-level perplexity is not directly comparable across tokenizers.
+- What do these examples show?
+- What cannot be concluded from these examples?
+
+## 9. Limitations
+- Data size and balance:
+- Compute budget and training-control policy:
+- Number of seeds/uncertainty:
+- Parameter differences due to vocabulary size:
+- Metric or error-analysis limitations:
+
+## 10. Conclusion
+- One supported expectation + evidence:
+- One unsupported expectation or surprising result + evidence:
+- Evidence-based, limited conclusion about a shared English/Turkish/Chinese tokenizer:
+- Which approach I would choose and why:
+
+## Reproducibility
+- GitHub repository:
+- Tokenizer-training command:
+- Model-training command:
+- Evaluation command:
+- Locations of configs, tables, figures, and representative checkpoint:
+
+## AI use
+- Attach or refer to the final `03_ai_use_log.md`.
+- If AI helped with code/debugging/analysis, describe its actual role and how suggestions were checked or adapted.
