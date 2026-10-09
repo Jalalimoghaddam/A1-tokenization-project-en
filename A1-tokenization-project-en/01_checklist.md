@@ -7,7 +7,7 @@
 - [ ] **02 (20 min):** Review the assignment and summarize its requirements under “must do,” “experimental choices,” and “submission.” Output: a short note in your own words.
 - [ ] **03 (30 min):** Connect to `mltgpu` or `mltgpu-2` and check Python, PyTorch, CUDA, and visible GPU. Output: commands and results in the daily log.
 - [ ] **04 (30 min):** Read `README.txt` and the train/validation information in `metadata.json`; inspect the folder structure, but leave test text and test-derived statistics untouched until final evaluation. Output: a brief description of the data structure and path.
-- [ ] **05 (30 min):** Create a Git repository and the folders `src/`, `scripts/`, `configs/`, `outputs/`, and `report/`. Output: initial structure and first commit.
+- [x] **05 (30 min):** Create a Git repository and the folders `src/`, `scripts/`, `configs/`, `outputs/`, and `report/`. Output: initial structure and first commit.
 - [ ] **06 (30 min):** Check or set up the runtime environment and minimum dependencies; record versions in the README. Output: working Python/PyTorch environment.
 - [ ] **07 (25 min):** Set random seeds and create an initial config file. Decide where experiment settings will be recorded. Output: versioned config.
 - [ ] **08 (15 min):** Review the checkpoint template and mark what must be ready by then: hypotheses, tokenizer statistics, example sentences, parameter counts, an early curve, an observation, and a question. Output: a list of required evidence.
