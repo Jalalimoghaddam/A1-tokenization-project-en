@@ -3,6 +3,16 @@
 ## First entry — 2026-10-09
 - Work completed today: I created the folders, saved my first version, and uploaded the project to GitHub.
 
+## 2026-10-10
+
+- Read the assignment description and reviewed it with Claude (task 02, in progress).
+- Reviewed my checklist; added three notes to tasks 04, 19 and 20.
+- Worked through two core concepts: (1) tokens and the word/character/subword trade-off, (2) how BPE learns merges from frequency.
+- Wrote my first prediction (see 05_checkpoint_template.md).
+- Next step: concept 3 — what a language model does.
+
+
+
 - Goal: prepare a manageable workflow, checklist, and tracking files.
 - Work completed: reviewed the assignment; created and then reviewed the project guide, checklist, daily log, AI-use log, report outline, and checkpoint template with ChatGPT.
 - Duration/focus: prepared across several short sessions; exact time was not recorded.

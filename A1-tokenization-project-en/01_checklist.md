@@ -90,3 +90,7 @@
 
 ## A successful workday
 One completed checkbox + a saved output + a short daily-log note is enough. On a hard day, spend just 10 minutes opening the project and clarifying the next step. Do not invent an entry for a day when no work was done.
+
+- **04 (addition):** Find out what `tokenizer/balanced.txt` and `tokenizer/imbalanced_10-1-1.txt` are for (check README.txt). This may affect tasks 16 and 25.
+- **19 (addition):** Also count the number of unique characters per language. Relevant for BPE vocabulary size and character coverage (Chinese).
+- **20 (addition):** Decide between packing sentences into fixed-length sequences vs. one sentence per sequence with padding.
