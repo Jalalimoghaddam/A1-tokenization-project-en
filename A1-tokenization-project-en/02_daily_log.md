@@ -48,6 +48,30 @@ Notes:
 - The server is shared: check `nvidia-smi` before each training run and choose a free GPU.
 - GTX 1080 Ti does not support bf16; keep training in fp32.
 
+### Task 04: Data structure
+
+Path: `/srv/data/lt2326-h26/a1/`
+
+Structure: `train/`, `valid/`, `test/` (each with `en.txt`, `tr.txt`, `zh.txt`, one sentence per line), `tokenizer/` (`balanced.txt`, `imbalanced_10-1-1.txt`), `metadata.json`, `README.txt`.
+
+Findings from README.txt and metadata.json (test statistics not opened):
+
+- Source: Leipzig Corpora Collection, Wikipedia 2021, 100K sentences per language. **English is Simple English Wikipedia**; Turkish and Chinese are standard Wikipedia (possible confound).
+- Preprocessing (already done): NFC normalization, whitespace collapsed, empty sentences removed, exact deduplication within each language, fixed-seed shuffle (seed 2326), balancing by Unicode code-point count.
+- Split ratio ≈ 80/10/10 by characters.
+- `tokenizer/balanced.txt` has exactly the same character counts per language as `train/` (en 2,946,215; tr 2,946,140; zh 2,946,177) → it appears to be the combined training data. To verify directly in task 27.
+- `tokenizer/imbalanced_10-1-1.txt` is for the optional imbalance experiment only.
+
+| Split | Lang | Sentences | Characters | Chars/sentence |
+|---|---|---|---|---|
+| train | en | 36,004 | 2,946,215 | ~82 |
+| train | tr | 30,379 | 2,946,140 | ~97 |
+| train | zh | 75,962 | 2,946,177 | ~39 |
+| valid | en | 4,540 | 368,269 | ~81 |
+| valid | tr | 3,735 | 368,383 | ~99 |
+| valid | zh | 9,554 | 368,266 | ~39 |
+
+Observation: equal characters, but Chinese has about twice as many sentences. "Tokens per sentence" will partly reflect sentence length, so "characters per token" is the fairer comparison across languages.
 
 
 ## Daily entry template (copy once for each day you work on the project)

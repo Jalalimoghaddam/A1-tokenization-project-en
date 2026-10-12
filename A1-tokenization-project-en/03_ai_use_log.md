@@ -19,7 +19,7 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 | Asked Claude to explain tokenization and BPE step by step, using small examples that I worked through by hand. | I needed to understand the core concepts before designing the experiment. | Wrote concept notes in my own words; formed my first prediction about vocabulary allocation myself. |
 ## 2026-10-12
 | Asked Claude which commands to use to check Python, PyTorch, CUDA and GPUs on mltgpu, and how to interpret the output.
-
+| Asked Claude how to read README.txt and metadata.json without seeing test statistics, and to help interpret the output. | To understand the data without leaking test information. | Ran the commands myself; recorded the data structure, split sizes and the Simple English Wikipedia confound in the daily log. |
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

@@ -86,6 +86,9 @@ For at least two hypotheses/questions:
 - What cannot be concluded from these examples?
 
 ## 9. Limitations
+
+- English data comes from Simple English Wikipedia, while Turkish and Chinese come from standard Wikipedia. Differences in English results may partly reflect simpler text, not only tokenization.
+
 - Data size and balance:
 - Compute budget and training-control policy:
 - Number of seeds/uncertainty:
@@ -108,3 +111,9 @@ For at least two hypotheses/questions:
 ## AI use
 - Attach or refer to the final `03_ai_use_log.md`.
 - If AI helped with code/debugging/analysis, describe its actual role and how suggestions were checked or adapted.
+
+## References 
+- Data: Leipzig Corpora Collection, Wikipedia sentence corpora (2021, 100K). Cite: Goldhahn, Eckart & Quasthoff (LREC 2012).
+
+## My notes
+- The corpus is balanced by Unicode character count, not by sentences or information content. A Chinese character carries more information than a Latin letter, so Chinese contributes more sentences/content for the same character count. This also means BPC is not directly comparable across languages; comparisons between models within one language are safer.
