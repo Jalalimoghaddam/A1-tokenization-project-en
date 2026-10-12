@@ -23,6 +23,33 @@
 
 ---
 
+## 2026-10-12
+
+### Task 03: Server and GPU check
+
+Connected to `mltgpu.flov.gu.se` via SSH (port 62266).
+
+Commands and results:
+
+- `hostname` → `mltgpu.flov.gu.se`
+- `python3 --version` → `Python 3.12.15`
+- `python3 -c "import torch; ..."` →
+  - torch: `2.4.1+cu121`
+  - cuda available: `True`
+  - cuda version (PyTorch build): `12.1`
+  - gpu count: `4`
+  - gpu name: `NVIDIA GeForce GTX 1080 Ti` (11 GB memory each)
+- `nvidia-smi` → driver `580.178.04`, supports CUDA up to `13.0`. At the time of checking, GPU 0 was partly in use by other users (~1.9 GB); GPUs 1–3 were free.
+
+Notes:
+
+- PyTorch is available on the system Python with GPU support.
+- The driver's CUDA version (13.0) is the maximum it supports; PyTorch's CUDA (12.1) is lower, so they are compatible.
+- The server is shared: check `nvidia-smi` before each training run and choose a free GPU.
+- GTX 1080 Ti does not support bf16; keep training in fp32.
+
+
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]
