@@ -20,6 +20,13 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-10-12
 | Asked Claude which commands to use to check Python, PyTorch, CUDA and GPUs on mltgpu, and how to interpret the output.
 | Asked Claude how to read README.txt and metadata.json without seeing test statistics, and to help interpret the output. | To understand the data without leaking test information. | Ran the commands myself; recorded the data structure, split sizes and the Simple English Wikipedia confound in the daily log. |
+
+## 2026-10-13
+| Asked Claude how to check which Python packages are installed on mltgpu, and whether to use the system Python or a virtual environment. | To set up a reproducible environment for the experiments. | Ran the check myself; chose the system Python after weighing the trade-offs; recorded versions in README.md and requirements.txt. |
+
+
+
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

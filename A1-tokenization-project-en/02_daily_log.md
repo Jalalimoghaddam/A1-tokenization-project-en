@@ -74,6 +74,36 @@ Findings from README.txt and metadata.json (test statistics not opened):
 Observation: equal characters, but Chinese has about twice as many sentences. "Tokens per sentence" will partly reflect sentence length, so "characters per token" is the fairer comparison across languages.
 
 
+## 2026-10-13
+
+### Task 06: Runtime environment
+
+Decision: use the server's system Python 3.12.15 on `mltgpu` (no virtual environment).
+
+Reason: all required packages are already installed with GPU support, and installing PyTorch with CUDA in a venv would take several GB in my home directory.
+
+Limitation: the server's packages are managed by the admins and could change during the assignment. To reduce this risk, exact versions are recorded in `README.md` and `requirements.txt`. If an extra package is needed later, I can create a venv with `--system-site-packages`, which keeps the server's PyTorch.
+
+Installed versions:
+
+- torch 2.4.1+cu121
+- numpy 1.26.4
+- pandas 2.2.2
+- matplotlib 3.9.2
+- sentencepiece 0.2.1
+- tokenizers 0.19.1
+- tqdm 4.66.5
+
+Output: `requirements.txt` added; Environment section added to `README.md`.
+
+
+
+
+
+
+
+
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

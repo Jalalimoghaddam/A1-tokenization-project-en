@@ -46,4 +46,31 @@ A1-tokenization-project/
   report/
 ```
 
+
+
+
+
 The course data is on `mltgpu` and `mltgpu-2` at `/srv/data/lt2326-h26/a1/`. Use `train/` to train tokenizers and models, `valid/` to monitor progress and make choices, and `test/` only for final evaluation. The assignment requires Python, PyTorch, execution on `mltgpu` or `mltgpu-2`, and GPU use for model training.
+
+## Environment
+
+All experiments were run on `mltgpu.flov.gu.se` using the server's system Python (no virtual environment), since all required packages were already installed.
+
+| Component | Version |
+|---|---|
+| Python | 3.12.15 |
+| PyTorch | 2.4.1+cu121 |
+| CUDA (PyTorch build) | 12.1 |
+| NVIDIA driver | 580.178.04 |
+| GPU | NVIDIA GeForce GTX 1080 Ti (11 GB) |
+| numpy | 1.26.4 |
+| pandas | 2.2.2 |
+| matplotlib | 3.9.2 |
+| sentencepiece | 0.2.1 |
+| tokenizers | 0.19.1 |
+| tqdm | 4.66.5 |
+Exact package versions are also listed in `requirements.txt`.
+
+To check the environment:
+
+    python3 -c "import torch; print(torch.__version__, torch.cuda.is_available())"
