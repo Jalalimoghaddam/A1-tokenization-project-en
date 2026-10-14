@@ -24,7 +24,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-10-13
 | Asked Claude how to check which Python packages are installed on mltgpu, and whether to use the system Python or a virtual environment. | To set up a reproducible environment for the experiments. | Ran the check myself; chose the system Python after weighing the trade-offs; recorded versions in README.md and requirements.txt. |
 
-
+## 2026-10-14
+| Asked Claude how to clone a private repo on mltgpu, set up an SSH key, and fix a nested folder structure. | Cloning with HTTPS failed, and the repo had an extra nested folder. | Followed the steps myself; set up SSH, cloned the repo, and flattened the structure. |
 
 
 ## Rules for future entries

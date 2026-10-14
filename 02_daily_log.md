@@ -96,6 +96,16 @@ Installed versions:
 
 Output: `requirements.txt` added; Environment section added to `README.md`.
 
+## 2026-10-14
+
+### Repository setup on mltgpu
+
+- Set up an SSH key on mltgpu and added it to GitHub (HTTPS password login is not supported by GitHub).
+- Cloned the repo to `~/A1-tokenization-project-en` on mltgpu using the SSH URL.
+- Flattened the repository: removed the extra nested `A1-tokenization-project-en/` folder so that `README.md` is at the repo root.
+- Learned: Git does not track empty folders; files are identified by their path, so moving them shows as "renamed".
+- Workflow from now on: edit and push on my computer, then `git pull` on mltgpu.
+
 
 
 
