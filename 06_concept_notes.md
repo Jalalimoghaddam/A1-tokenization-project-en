@@ -40,4 +40,15 @@
 - مدل‌های نمونه، در مخزن یا در `/scratch`.
 - آمادگی برای نشان دادن کد و توضیح تصمیم‌ها بعد از تحویل.
 
+
+## 3. What a language model does
+
+- A language model has one job: given the previous tokens, predict the next token.
+- It does not give one answer. It gives a **probability for every token in the vocabulary** (e.g. "coffee" 60%, "tea" 35%, ...).
+- Training data creates the questions automatically: a sentence of 8 tokens gives 7 "predict the next token" questions.
+- Training = guess, compare with the real next token, adjust the weights (like the rice example), repeat millions of times.
+- The model must never see future tokens, otherwise it would just copy the answer. This is done with a **causal mask**.
+- **Decoder-only Transformer** = a model that reads left to right and only sees the past. The assignment requires this type (like GPT).
+
+
 </div>
