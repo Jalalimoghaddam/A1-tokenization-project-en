@@ -21,12 +21,15 @@
    - What result would support or contradict it? Supported if the vocabulary-allocation analysis assigns fewer tokens to Chinese than to English and Turkish, in both BPE sizes. Contradicted if Chinese gets a similar or larger share.
    - Note: Vocabulary share and sequence length may not point in the same direction. Chinese sentences contain fewer characters, so they might still be short in tokens.
    
-2. Expectation:
-   - Reason:
-   - What result would support or contradict it?
-3. Optional question/expectation:
-   - Reason:
-   - Evidence needed:
+2. Expectation (2026-11-08): With the large BPE tokenizer, Turkish will have the highest average number of characters per token.
+   - Reason: Turkish words are long because suffixes attach to the stem (similar to compounding in Swedish), so there is room for long tokens.
+   - What result would support or contradict it? Supported if Turkish has the highest "Unicode characters per token" on validation under large BPE (task 28). Contradicted if English or Chinese is higher.
+   - Note: Turkish words have many different forms, so each full form is rare. BPE may learn suffixes like "ler" instead of whole words, which would make Turkish tokens shorter.
+
+3. 3. Expectation (2026-11-08): The small-BPE model will get the lowest (best) test BPC overall.
+   - Reason: With a smaller vocabulary, the model chooses among fewer possible tokens at each step (e.g. 2,000 instead of 10,000), so each prediction is easier.
+   - What result would support or contradict it? Supported if the small-BPE model has the lowest overall test BPC (task 54). Contradicted if the character or large-BPE model is lower.
+   -    - Note: A smaller vocabulary also means shorter tokens, so the model must make more predictions per sentence. I expect the easier individual steps to matter more than the larger number of steps.
 
 ## Preliminary model parameter counts
 | Model | Total parameters | Input embedding | Output vocabulary layer | Tied weights? | Exact or estimated? |

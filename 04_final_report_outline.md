@@ -60,6 +60,8 @@
 
 ## 5. Return to predictions and checkpoint
 For at least two hypotheses/questions:
+
+
 1. What did I expect?
 2. Which number, figure, or example is the relevant evidence?
 3. Did the result support or contradict the expectation?

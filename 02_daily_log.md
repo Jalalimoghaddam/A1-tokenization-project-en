@@ -123,6 +123,14 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Wrote one measurable question (in 04_final_report_outline.md): what we change = tokenizer; what we measure = test BPC; on what = English, Turkish and Chinese separately.
 
 
+### Task 10: Predictions
+
+- Wrote three dated predictions in 05_checkpoint_template.md:
+  1. Chinese will receive the smallest share of the shared BPE vocabulary (2026-10-10).
+  2. Under large BPE, Turkish will have the most characters per token.
+  3. The small-BPE model will get the lowest overall test BPC.
+- Each prediction has a reason, what would support/contradict it, and a counter-argument.
+
 
 
 
