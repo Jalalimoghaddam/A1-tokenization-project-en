@@ -16,9 +16,11 @@
 | large BPE | | | |
 
 ## Predictions before final results
-1. Expectation:
-   - Reason:
-   - What result would support or contradict it?
+1. 1. Expectation (2026-10-10): In the shared BPE vocabulary, Chinese will receive a smaller share of tokens than English and Turkish.
+   - Reason: Chinese has a very large number of distinct characters, so each character pair occurs less often, and BPE merges the most frequent pairs first. English should benefit most, because frequent words like "the" have few forms and repeat often.
+   - What result would support or contradict it? Supported if the vocabulary-allocation analysis assigns fewer tokens to Chinese than to English and Turkish, in both BPE sizes. Contradicted if Chinese gets a similar or larger share.
+   - Note: Vocabulary share and sequence length may not point in the same direction. Chinese sentences contain fewer characters, so they might still be short in tokens.
+   
 2. Expectation:
    - Reason:
    - What result would support or contradict it?
@@ -57,9 +59,15 @@ Choose one actual validation sentence from each language and show all three toke
 ## Preliminary tokenizer statistics
 | Language | Method | Vocabulary size | Total tokens | Mean tokens/sentence | Unicode characters/token |
 |---|---|---:|---:|---:|---:|
-| English | | | | | |
-| Turkish | | | | | |
-| Chinese | | | | | |
+| English | character | | | | |
+| English | small BPE | | | | |
+| English | large BPE | | | | |
+| Turkish | character | | | | |
+| Turkish | small BPE | | | | |
+| Turkish | large BPE | | | | |
+| Chinese | character | | | | |
+| Chinese | small BPE | | | | |
+| Chinese | large BPE | | | | |
 
 ## Preliminary curve
 - Curve type (training/validation loss):
@@ -79,3 +87,17 @@ Choose one actual validation sentence from each language and show all three toke
 | Date | Change in hypothesis/method | Why did it change? | Evidence/help that influenced it |
 |---|---|---|---|
 | | | | |
+
+## Required evidence for the checkpoint
+
+| Template section | Produced by task(s) | Status |
+|---|---|---|
+| Current choices (vocabulary sizes) | 11 | Not started |
+| Predictions | 10 | 1 drafted (2026-10-10) |
+| Parameter counts | 37, 38 | Not started |
+| Tokenization examples | 29 | Not started |
+| Tokenizer statistics | 28 | Not started |
+| Preliminary curve | 46 | Not started |
+| Interesting observation | 30, 46 | Candidates from data inspection (task 04): Chinese has ~2× as many sentences for the same character count; English is Simple English Wikipedia |
+| Question for final experiments | 10, 30 | Not started |
+
