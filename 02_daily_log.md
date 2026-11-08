@@ -118,6 +118,10 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
   2. Each training run will save a copy of its exact config in its own folder in `outputs/` (to be implemented in `src/config.py` in task 41).
 - Model and tokenizer settings are not in the config yet; they are decisions for tasks 11–13.
 
+### Task 09: Main experimental question
+
+- Wrote one measurable question (in 04_final_report_outline.md): what we change = tokenizer; what we measure = test BPC; on what = English, Turkish and Chinese separately.
+
 
 
 

@@ -8,6 +8,8 @@
 - Most important actual result:
 
 ## 1. Introduction and questions
+**Main experimental question:** How does the choice of tokenizer (character-level, small BPE, large BPE) affect the bits per character (BPC) of a small Transformer language model on held-out test data, and does this effect differ between English, Turkish and Chinese?
+
 - Why might the number/type of tokens matter?
 - Research question and predictions recorded before running experiments:
 - The checkpoint template is in `05_checkpoint_template.md`; refer in the final analysis to the version that records your preliminary observations.
