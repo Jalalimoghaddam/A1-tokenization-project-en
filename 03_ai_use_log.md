@@ -27,6 +27,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-10-14
 | Asked Claude how to clone a private repo on mltgpu, set up an SSH key, and fix a nested folder structure. | Cloning with HTTPS failed, and the repo had an extra nested folder. | Followed the steps myself; set up SSH, cloned the repo, and flattened the structure. |
 
+## 2026-11-08
+| Asked Claude to explain random seeds and JSON config files, and to guide me step by step in writing them. | To make the experiments reproducible. | Chose the seed and wrote `configs/base.json` myself; completed `src/seed.py` with guidance; tested both on mltgpu; decided where run settings are recorded. |
 
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.

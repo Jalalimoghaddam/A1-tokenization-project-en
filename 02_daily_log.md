@@ -106,7 +106,17 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Learned: Git does not track empty folders; files are identified by their path, so moving them shows as "renamed".
 - Workflow from now on: edit and push on my computer, then `git pull` on mltgpu.
 
+## 2026-11-08
 
+### Task 07: Seeds and config
+
+- Seed: 1360.
+- `configs/base.json`: seed, data directory, output directory, languages (en, tr, zh), tokenizer training corpus (`tokenizer/balanced.txt`). Tested on mltgpu: loads without errors.
+- `src/seed.py`: `set_seed()` fixes four random generators: Python `random`, numpy, PyTorch CPU, PyTorch GPU. Tested on mltgpu: same seed gives the same random numbers in two runs (CPU only; GPU will be checked during training).
+- Where settings are recorded:
+  1. `configs/` is versioned in Git, so every change is in the history.
+  2. Each training run will save a copy of its exact config in its own folder in `outputs/` (to be implemented in `src/config.py` in task 41).
+- Model and tokenizer settings are not in the config yet; they are decisions for tasks 11–13.
 
 
 
