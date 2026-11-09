@@ -34,6 +34,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 | Asked Claude to explain the problem of many Chinese characters for BPE vocabulary sizes. | To choose sensible vocabulary sizes. | Counted distinct characters myself on mltgpu; kept 2,000 and 10,000 as tentative sizes with a note to revisit. |
 | Asked Claude to explain epochs vs. updates for a fair comparison. | To choose a training-control policy. | Chose equal epochs myself and identified the limitation; my idea to relate BPC to updates was turned into comparing validation curves at equal updates. |
 
+| Asked Claude to explain the suggested architecture parameters and how to add a nested "model" section to the JSON config. | To prepare the shared model architecture. | Chose context length 256 myself by comparing it with sentence lengths; wrote the model section with corrections from Claude (quotes, naming). |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

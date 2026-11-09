@@ -107,6 +107,7 @@ For at least two hypotheses/questions:
 - Metric or error-analysis limitations:
 
 - Equal epochs give the character model more updates and more computation than the BPE models.
+- Context length is fixed in tokens (256), so BPE models see more underlying text per sequence than the character model.
 
 ## 10. Conclusion
 - One supported expectation + evidence:

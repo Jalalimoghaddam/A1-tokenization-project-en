@@ -143,7 +143,12 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Chose equal number of epochs. Limitation: the character model gets more updates. Mitigation: also compare at equal updates using validation curves.
 
 
+### Task 13: Shared architecture (draft config)
 
+- Added a `model` section to `configs/base.json`: 2 layers, hidden size 256, 4 heads, feed-forward 1024, dropout 0.1, context length 256. Tested on mltgpu: loads correctly.
+- Chose context length 256 instead of 128: with 128, the character model sees only about one sentence (en ~82, tr ~97 characters per sentence); with 256, about 2.5–3 sentences. The same context length is used for all three models.
+- Vocabulary size is not in the base config, because it is the only thing that differs between the models.
+- Training hyperparameters (optimizer, learning rate, batch size, number of epochs) will be fixed in task 40.
 
 
 ## Daily entry template (copy once for each day you work on the project)
