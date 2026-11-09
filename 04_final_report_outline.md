@@ -20,6 +20,13 @@
 - Amount used and any subsampling:
 - How validation/test leakage was prevented:
 
+### Training-control policy
+
+- Rule: all three models are trained for the **same number of epochs** (complete passes over the same training text). The exact number will be fixed in task 40.
+- Why: every model sees exactly the same underlying text, and each model gets as many updates as its tokenization needs.
+- Limitation: the character model has many more tokens, so it gets many more updates and more computation. If it achieves the best BPC, this may be due to extra computation rather than the tokenizer.
+- Mitigation: log validation BPC and the number of updates during training, and also compare the models at an equal number of updates using the learning curves.
+
 ### Tokenizers
 - Character-tokenizer definition and UNK policy:
 - BPE library/method, vocabulary sizes, and rationale:
@@ -98,6 +105,8 @@ For at least two hypotheses/questions:
 - Number of seeds/uncertainty:
 - Parameter differences due to vocabulary size:
 - Metric or error-analysis limitations:
+
+- Equal epochs give the character model more updates and more computation than the BPE models.
 
 ## 10. Conclusion
 - One supported expectation + evidence:

@@ -131,6 +131,16 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
   3. The small-BPE model will get the lowest overall test BPC.
 - Each prediction has a reason, what would support/contradict it, and a counter-argument.
 
+## 2026-11-09
+
+### Task 11: BPE vocabulary sizes (tentative)
+
+- Counted distinct characters in train: en 679, tr 509, zh 9,216, all 9,443.
+- Tentative sizes: small BPE 2,000, large BPE 10,000 (as suggested). Problem: if BPE must include every character, 10,000 leaves only ~557 merges. To revisit in task 24 (e.g. byte-level BPE).
+
+### Task 12: Training-control policy
+
+- Chose equal number of epochs. Limitation: the character model gets more updates. Mitigation: also compare at equal updates using validation curves.
 
 
 
