@@ -1,7 +1,15 @@
 {
   "seed": 1360,
-  "data_dir": "/srv/data/lt2326-h26/a1" ,
-    "output_dir": "outputs",
-    "languages": ["en", "tr", "zh" ],
-    "tokenizer_corpus": "/srv/data/lt2326-h26/a1/tokenizer/balanced.txt"
+  "data_dir": "/srv/data/lt2326-h26/a1",
+  "output_dir": "outputs",
+  "languages": ["en", "tr", "zh"],
+  "tokenizer_corpus": "/srv/data/lt2326-h26/a1/tokenizer/balanced.txt",
+  "model": {
+    "n_layers": 2,
+    "hidden_size": 256,
+    "n_heads": 4,
+    "ff_size": 1024,
+    "dropout": 0.1,
+    "context_length": 256
+  }
 }
