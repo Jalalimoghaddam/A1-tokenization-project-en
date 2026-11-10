@@ -158,6 +158,17 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Added three missing outputs: data statistics, vocabulary allocation, error analysis.
 - Learning curves will use number of updates on the x-axis (supports the equal-updates comparison from task 12).
 
+### Task 15: Sanity check of training files
+
+| Lang | Encoding | Newline | Lines (= metadata) | Empty | Min chars | Max chars | Chars (= metadata) |
+|---|---|---|---:|---:|---:|---:|---:|
+| en | UTF-8 OK | LF | 36,004 | 0 | 15 | 255 | 2,946,215 |
+| tr | UTF-8 OK | LF | 30,379 | 0 | 15 | 255 | 2,946,140 |
+| zh | UTF-8 OK | LF | 75,962 | 0 | 12 | 255 | 2,946,177 |
+
+- All counts match metadata.json exactly. Metadata character counts exclude newlines (relevant for the BPC denominator).
+- Maximum sentence length is 255 characters in all languages (probably a filter in the source data). With context length 256, even the longest sentence plus an end-of-sentence token fits in one context for the character model.
+
 
 ## Daily entry template (copy once for each day you work on the project)
 
