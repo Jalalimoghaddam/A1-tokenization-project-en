@@ -150,6 +150,14 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Vocabulary size is not in the base config, because it is the only thing that differs between the models.
 - Training hyperparameters (optimizer, learning rate, batch size, number of epochs) will be fixed in task 40.
 
+## 2026-11-10
+
+### Task 14: Planned report outputs
+
+- Listed 7 tables and 1 figure with columns, data source and producing task in 04_final_report_outline.md.
+- Added three missing outputs: data statistics, vocabulary allocation, error analysis.
+- Learning curves will use number of updates on the x-axis (supports the equal-updates comparison from task 12).
+
 
 ## Daily entry template (copy once for each day you work on the project)
 

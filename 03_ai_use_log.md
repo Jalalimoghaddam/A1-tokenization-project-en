@@ -36,6 +36,9 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude to explain the suggested architecture parameters and how to add a nested "model" section to the JSON config. | To prepare the shared model architecture. | Chose context length 256 myself by comparing it with sentence lengths; wrote the model section with corrections from Claude (quotes, naming). |
 
+## 2026-11-10
+| Asked Claude to compare my report outline with the assignment and list the planned tables and figures with their data sources. | To plan all report outputs before running experiments. | Kept my existing outline; added three missing tables and a source/task column for each output. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

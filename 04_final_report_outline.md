@@ -42,6 +42,20 @@
 - Hardware and confirmation of GPU use:
 - Failed runs or changes and why:
 
+## Planned report outputs (task 14)
+
+| # | Output | Columns / content | Data source | Produced by task |
+|---|---|---|---|---|
+| T1 | Data statistics | split, language, sentences, characters, chars/sentence, distinct characters | train/valid files + metadata.json (no test) | 04, 19 |
+| T2 | Tokenizer statistics (9 rows: 3 languages × 3 tokenizers) | language, tokenizer, vocabulary size, total tokens, tokens/sentence, characters/token | validation set → `outputs/tables/tokenizer_stats.csv` | 28 |
+| T3 | Tokenization examples (3 × 3) | sentence ID, sentence, character / small BPE / large BPE segmentation | validation set | 29 |
+| T4 | Parameter counts | model, total, input embedding, output layer, tied weights? | model code → `outputs/tables/param_counts.csv` | 37, 38 |
+| F1 | Learning curves | train and validation loss vs. number of updates, one line per model | training logs in `outputs/<run>/` | 46 |
+| T5 | Test BPC | model, English, Turkish, Chinese, overall (total bits / total characters) | test set, after models are locked → `outputs/tables/test_bpc.csv` | 53, 54 |
+| T6 | Vocabulary allocation (small and large BPE) | category (English / Turkish / Chinese / shared), number of tokens, % of vocabulary | token counts on train text → `outputs/tables/vocab_allocation.csv` | 55, 56 |
+| T7 | Error analysis | sentence, language, tokenization per model, sentence-level BPC per model | selected test sentences | 60 |
+
+
 ## 3. Tokenization results
 | Language | Tokenizer | Vocabulary size | Total validation tokens | Tokens/sentence | Unicode characters/token |
 |---|---|---:|---:|---:|---:|
