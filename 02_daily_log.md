@@ -158,6 +158,7 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Added three missing outputs: data statistics, vocabulary allocation, error analysis.
 - Learning curves will use number of updates on the x-axis (supports the equal-updates comparison from task 12).
 
+
 ### Task 15: Sanity check of training files
 
 | Lang | Encoding | Newline | Lines (= metadata) | Empty | Min chars | Max chars | Chars (= metadata) |
@@ -168,6 +169,19 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 
 - All counts match metadata.json exactly. Metadata character counts exclude newlines (relevant for the BPC denominator).
 - Maximum sentence length is 255 characters in all languages (probably a filter in the source data). With context length 256, even the longest sentence plus an end-of-sentence token fits in one context for the character model.
+
+## 2026-11-10
+### Task 16: Data policy
+
+- Decided to use the full training data, no subsampling. First considered half the data, but a rough estimate (~550 updates per epoch for the character model) showed computation is not a problem.
+- Policy written in 04_final_report_outline.md.
+
+### Task 17: Data loader
+
+- Added `src/data.py` with `load_sentences(data_dir, lang, split)`: builds the path from the config's `data_dir`, reads the file as UTF-8, splits on "\n", removes the final empty line.
+- Tested on mltgpu for train and valid in all three languages: sentence counts match metadata.json exactly (en 36,004 / 4,540; tr 30,379 / 3,735; zh 75,962 / 9,554). Test was not read.
+
+| Asked Claude to guide me in writing a data loader function that takes a language and a split. | To read data from one place only and avoid mistakes. | tested sentence counts on mltgpu. |
 
 
 ## Daily entry template (copy once for each day you work on the project)

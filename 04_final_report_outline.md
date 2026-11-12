@@ -16,6 +16,15 @@
 
 ## 2. Data and methods
 ### Data
+### Data policy 
+
+- **No subsampling.** All models and tokenizers use the full training data (about 2.95M characters per language, ~8.8M in total). A rough estimate gives about 550 updates per epoch for the character model, which is cheap on a GTX 1080 Ti.
+- **Language shares** are kept exactly as provided: the three languages are balanced by Unicode character count (not by sentences).
+- **Tokenizers:** the character vocabulary is built from `train/{en,tr,zh}.txt`; both BPE tokenizers are trained on `tokenizer/balanced.txt` (same character counts as `train/`; to be verified line by line in task 27).
+- **Language models:** all three models are trained on the same combined English, Turkish and Chinese training text.
+- **Validation** is used only for monitoring and decisions; **test** is used only for final evaluation after the models are locked.
+- **Fallback:** if subsampling ever becomes necessary, the same fixed-seed subset (same fraction of characters per language) will be used for all tokenizers and models, and documented here.
+
 - Source and splits:
 - Amount used and any subsampling:
 - How validation/test leakage was prevented:
