@@ -42,6 +42,7 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude for a script to check encoding, newlines, line lengths and character counts of the training files. | Sanity check before using the data. | Ran it myself on mltgpu; all checks passed; noted the 255-character maximum. |
 
+| Asked Claude how to block the test split in the data loader. | To prevent test-data leakage by mistake. | My idea (stop if split is test) was extended with an allow_test switch for final evaluation and a log line; tested all three cases myself. |
 
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.

@@ -183,6 +183,15 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 
 | Asked Claude to guide me in writing a data loader function that takes a language and a split. | To read data from one place only and avoid mistakes. | tested sentence counts on mltgpu. |
 
+### Task 18: Leakage guard
+
+- `load_sentences` now checks the split and language (`assert`), and blocks the test split unless `allow_test=True` is passed (only for final evaluation, task 53).
+- Every read prints a log line: `[load] <split> <lang> <n> sentences from <path>`.
+- Tested on mltgpu: (1) valid loads with a log line; (2) test is blocked with a clear error; (3) a typo in the split name is caught.
+- The log lines will be used in task 27 to check that tokenizer and model training read only train.
+
+
+
 
 ## Daily entry template (copy once for each day you work on the project)
 
