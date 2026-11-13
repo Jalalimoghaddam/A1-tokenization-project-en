@@ -210,6 +210,12 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Open question for task 23: how many validation characters never appear in train?
 
 
+### Task 20: Text conventions
+
+- Chose packing over one sentence per sequence (less padding). Asked whether seeing the previous sentence is a problem: no, because sentences are shuffled and EOS marks sentence boundaries.
+- Spaces/punctuation count as characters; EOS after each sentence; padding excluded from loss. EOS in BPC: to decide in task 50.
+
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

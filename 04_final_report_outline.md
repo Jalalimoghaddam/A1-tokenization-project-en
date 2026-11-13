@@ -29,6 +29,16 @@
 - Amount used and any subsampling:
 - How validation/test leakage was prevented:
 
+### Text conventions (task 20)
+
+- Spaces and punctuation count as characters (as in metadata.json); newline characters do not.
+- An end-of-sentence token (EOS) is added after every sentence.
+- **Packing:** sentences (with EOS) are concatenated and cut into chunks of 256 tokens, instead of one padded sentence per sequence. Reason: sentences are much shorter than 256 (e.g. Chinese ~39 characters), so one sentence per sequence would waste most of each sequence on padding.
+- Sentences in the data are already shuffled, so the previous sentence in a chunk is usually unrelated; EOS marks where a new sentence starts. Some sentences are split across two chunks; this affects all models equally.
+- Padding (only possible in the last chunk) is excluded from the loss.
+- Whether EOS is included in the BPC numerator will be decided in task 50.
+
+
 ### Training-control policy
 
 - Rule: all three models are trained for the **same number of epochs** (complete passes over the same training text). The exact number will be fixed in task 40.
