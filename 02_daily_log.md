@@ -190,7 +190,24 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Tested on mltgpu: (1) valid loads with a log line; (2) test is blocked with a clear error; (3) a typo in the split name is caught.
 - The log lines will be used in task 27 to check that tokenizer and model training read only train.
 
+## 2026-11-13
 
+### Task 19: Train/validation statistics
+
+- Added `scripts/data_stats.py` (uses `load_sentences`, so the test lock is active). Run: `python3 -m scripts.data_stats`.
+- Output: `outputs/tables/data_stats.csv` (report table T1).
+
+| Split | Lang | Sentences | Characters | Chars/sentence | Distinct chars |
+|---|---|---:|---:|---:|---:|
+| train | en | 36,004 | 2,946,215 | 81.8 | 678 |
+| train | tr | 30,379 | 2,946,140 | 97.0 | 508 |
+| train | zh | 75,962 | 2,946,177 | 38.8 | 9,215 |
+| valid | en | 4,540 | 368,269 | 81.1 | 227 |
+| valid | tr | 3,735 | 368,383 | 98.6 | 234 |
+| valid | zh | 9,554 | 368,266 | 38.5 | 5,843 |
+
+- Distinct characters are one lower than my earlier count (679/509/9,216): the earlier count included the newline character. The new numbers exclude it.
+- Open question for task 23: how many validation characters never appear in train?
 
 
 ## Daily entry template (copy once for each day you work on the project)
