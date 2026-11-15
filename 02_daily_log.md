@@ -215,6 +215,13 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Chose packing over one sentence per sequence (less padding). Asked whether seeing the previous sentence is a problem: no, because sentences are shuffled and EOS marks sentence boundaries.
 - Spaces/punctuation count as characters; EOS after each sentence; padding excluded from loss. EOS in BPC: to decide in task 50.
 
+## 2026-11-15
+
+### Task 21: Character tokenizer design
+
+- Decisions: train-only vocabulary; special tokens <pad>=0, <unk>=1, <eos>=2; characters sorted from ID 3; unseen characters → <unk>; BPC uses original text.
+- Expected vocabulary ≈ 9,445, larger than small BPE.
+
 
 ## Daily entry template (copy once for each day you work on the project)
 

@@ -25,6 +25,15 @@
 - **Validation** is used only for monitoring and decisions; **test** is used only for final evaluation after the models are locked.
 - **Fallback:** if subsampling ever becomes necessary, the same fixed-seed subset (same fraction of characters per language) will be used for all tokenizers and models, and documented here.
 
+### Character tokenizer design (task 21)
+
+- Vocabulary is built from the training files only (`train/{en,tr,zh}.txt`, read with `load_sentences`).
+- Special tokens: `<pad>` = 0, `<unk>` = 1, `<eos>` = 2. Characters get IDs from 3, in sorted (Unicode) order, so IDs are the same in every run.
+- Characters not seen in train are encoded as `<unk>`. Decoding cannot restore them, so character counts for BPC always use the original text, not decoded text.
+- `encode`: text → list of IDs; `decode`: list of IDs → text.
+- Expected vocabulary size: ~9,442 characters + 3 special tokens ≈ 9,445 — much larger than the small BPE vocabulary (2,000), because of Chinese.
+- The vocabulary is saved to a file so that the same mapping is used for training and evaluation.
+
 - Source and splits:
 - Amount used and any subsampling:
 - How validation/test leakage was prevented:
