@@ -47,6 +47,9 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-11-11
 | Asked Claude for a script that writes train/valid statistics to a CSV using my data loader. | To produce report table T1 reproducibly. | Ran it on mltgpu; checked counts against earlier results and found the newline difference in distinct characters. |
 
+## 2026-11-15
+| Asked Claude to guide me in implementing the character tokenizer and a round-trip test. | To build the first tokenizer.
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

@@ -222,6 +222,12 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Decisions: train-only vocabulary; special tokens <pad>=0, <unk>=1, <eos>=2; characters sorted from ID 3; unseen characters → <unk>; BPC uses original text.
 - Expected vocabulary ≈ 9,445, larger than small BPE.
 
+### Task 22: Character tokenizer
+
+- Added `src/char_tokenizer.py` (`CharTokenizer` with build/encode/decode/save/load) and `scripts/build_char_tokenizer.py`. Run: `python3 -m scripts.build_char_tokenizer`.
+- Vocabulary saved to `outputs/tokenizers/char_vocab.json` on mltgpu.
+- Results: vocabulary size 9,445 (= 9,442 characters + 3 special tokens, as expected); round-trip errors on all 142,345 training sentences: 0; unseen character (🦜) → <unk> (ID 1); reloaded vocabulary identical.
+- Observation: the Chinese example uses traditional characters (沒, 親, 過, 國). Chinese Wikipedia mixes traditional and simplified forms, which may partly explain the large number of distinct Chinese characters (hypothesis, not tested). 
 
 ## Daily entry template (copy once for each day you work on the project)
 
