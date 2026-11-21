@@ -229,6 +229,24 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Results: vocabulary size 9,445 (= 9,442 characters + 3 special tokens, as expected); round-trip errors on all 142,345 training sentences: 0; unseen character (🦜) → <unk> (ID 1); reloaded vocabulary identical.
 - Observation: the Chinese example uses traditional characters (沒, 親, 過, 國). Chinese Wikipedia mixes traditional and simplified forms, which may partly explain the large number of distinct Chinese characters (hypothesis, not tested). 
 
+
+## 2026-11-21
+
+### Task 23: Character tokenizer OOV rate on validation
+
+- Added `scripts/char_oov.py`. Run: `python3 -m scripts.char_oov`. Output: `outputs/tables/char_oov_valid.csv`. Character counts use the original text.
+
+| Lang | Valid chars | <unk> chars | <unk> rate | Distinct unseen chars |
+|---|---:|---:|---:|---:|
+| en | 368,269 | 49 | 0.013% | 36 |
+| tr | 368,383 | 15 | 0.004% | 14 |
+| zh | 368,266 | 258 | 0.070% | 211 |
+
+- My prediction: Chinese highest, over 5%. Chinese was highest (correct), but the rate is about 100× lower than I guessed.
+- Unseen characters in English and Turkish are mostly from other scripts (Kannada, Thai, Armenian, Greek, Korean), probably names. In Chinese they are rare Chinese characters (most common appears 8 times).
+- Conclusion: <unk> makes the character model's job slightly easier, but the effect is negligible (≤ 0.07%).
+
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

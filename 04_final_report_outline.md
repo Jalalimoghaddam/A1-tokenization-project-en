@@ -151,6 +151,8 @@ For at least two hypotheses/questions:
 - Equal epochs give the character model more updates and more computation than the BPE models.
 - Context length is fixed in tokens (256), so BPE models see more underlying text per sequence than the character model.
 
+- Character tokenizer: unseen characters become <unk>, which slightly simplifies prediction. On validation the <unk> rate is negligible (en 0.013%, tr 0.004%, zh 0.070%).
+
 ## 10. Conclusion
 - One supported expectation + evidence:
 - One unsupported expectation or surprising result + evidence:
