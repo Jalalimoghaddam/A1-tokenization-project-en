@@ -51,6 +51,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 | Asked Claude to guide me in implementing the character tokenizer and a round-trip test. | To build the first tokenizer.
 ## 2026-11-21
 | Asked Claude why the OOV rate matters and for a script to count unseen characters in validation. | To check whether <unk> could make the character model look unfairly good. | Made my own prediction first, ran the script on mltgpu, and recorded the results and my wrong guess. |
+## 2026-11-23
+| Asked Claude for a script to try byte-level BPE on a small sample and to help interpret the segmentations. | To see how BPE splits each language before training the real tokenizers. | Made my own prediction first; ran it on mltgpu; interpreted the output with Claude. |
 
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.

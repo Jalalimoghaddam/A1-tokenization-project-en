@@ -246,6 +246,18 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Unseen characters in English and Turkish are mostly from other scripts (Kannada, Thai, Armenian, Greek, Korean), probably names. In Chinese they are rare Chinese characters (most common appears 8 times).
 - Conclusion: <unk> makes the character model's job slightly easier, but the effect is negligible (≤ 0.07%).
 
+## 2026-11-23
+
+### Task 24: Trial byte-level BPE
+
+- Added `scripts/try_bpe.py`: Hugging Face `ByteLevelBPETokenizer`, vocab 2,000, trained on the first 3,000 train sentences per language. Run: `python3 -m scripts.try_bpe`.
+- My guess: common Chinese characters become one token, rare ones stay split. Supported.
+- Example (train sentence 5): en 30 chars → 11 tokens; tr 85 → 35; zh 90 → 87.
+- English: frequent words whole (" the", " was"), rarer words split (pop|ul|ation).
+- Turkish: BPE found suffixes without knowing grammar (ödül|leri, futbolcu|ları, seç|mektedir).
+- Chinese: frequent characters are one token; many characters remain byte fragments (shown as �); no multi-character merges.
+- Data observation: the word "citation" appears inside a Chinese sentence (likely leftover Wikipedia markup).
+- Caution: small sample only; full training in task 25.
 
 ## Daily entry template (copy once for each day you work on the project)
 
