@@ -277,6 +277,17 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Saved on mltgpu: `outputs/tokenizers/bpe_large.json` and `bpe_large_settings.json`.
 - All three tokenizers are ready: character 9,445; small BPE 2,000; large BPE 10,000. Note: the character vocabulary is larger than the small BPE vocabulary.
 
+### Task 27: Leakage check
+
+- Added `scripts/check_leakage.py`. Run: `python3 -m scripts.check_leakage`.
+- Evidence that vocabularies were learned from train only:
+  1. Code: every `load_sentences` call in `build_char_tokenizer.py` and `train_bpe.py` uses "train"; no data files are opened directly.
+  2. Logs: tokenizer runs only print `[load] train ...` lines.
+  3. Guard: `load_sentences` blocks test unless `allow_test=True` (task 18).
+- "test" appears in `build_char_tokenizer.py` only in a printed label ("Unseen character test"), not as a data split.
+- `tokenizer/balanced.txt` contains exactly the same 142,345 sentences as train/{en,tr,zh}.txt (order ignored). Open question from task 04 resolved.
+- Tokenizer paths on mltgpu: `outputs/tokenizers/char_vocab.json`, `bpe_small.json`, `bpe_large.json` (+ `_settings.json` files).
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

@@ -30,6 +30,8 @@
 - **Validation** is used only for monitoring and decisions; **test** is used only for final evaluation after the models are locked.
 - **Fallback:** if subsampling ever becomes necessary, the same fixed-seed subset (same fraction of characters per language) will be used for all tokenizers and models, and documented here.
 
+- Leakage check (task 27): all tokenizer scripts read only the train split (code, logs and the loader guard); `balanced.txt` was verified to contain exactly the training sentences.
+
 ### Character tokenizer design (task 21)
 
 - Vocabulary is built from the training files only (`train/{en,tr,zh}.txt`, read with `load_sentences`).
