@@ -259,6 +259,17 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Data observation: the word "citation" appears inside a Chinese sentence (likely leftover Wikipedia markup).
 - Caution: small sample only; full training in task 25.
 
+## 2026-11-27
+
+### Task 25: Small BPE tokenizer
+
+- Added `scripts/train_bpe.py` (same script will be used for the large BPE). Run: `python3 -m scripts.train_bpe --vocab-size 2000 --name bpe_small`.
+- Byte-level BPE (Hugging Face tokenizers 0.19.1), min_frequency 2, trained on train/{en,tr,zh}.txt through `load_sentences` (142,345 sentences; log shows only train files were read).
+- Actual vocabulary: 2,000 = 256 bytes + 3 special tokens + 1,741 merges (I calculated 1,741 before running).
+- Special tokens <pad>=0, <unk>=1, <eos>=2 (same IDs as the character tokenizer).
+- Round-trip errors on all training sentences: 0.
+- Saved on mltgpu: `outputs/tokenizers/bpe_small.json` and `bpe_small_settings.json`.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

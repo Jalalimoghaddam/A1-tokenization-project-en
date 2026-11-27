@@ -15,6 +15,11 @@
 - The checkpoint template is in `05_checkpoint_template.md`; refer in the final analysis to the version that records your preliminary observations.
 
 ## 2. Data and methods
+### BPE tokenizers (tasks 24-26)
+
+- Byte-level BPE (Hugging Face tokenizers 0.19.1): starts from 256 byte units instead of all 9,442 training characters, so almost all vocabulary slots are available for merges (small BPE: 1,741 merges). No character becomes <unk>.
+- Both BPE tokenizers use the same script, data and settings (min_frequency 2); only the vocabulary size differs.
+
 ### Data
 ### Data policy 
 
@@ -56,9 +61,7 @@
 - Mitigation: log validation BPC and the number of updates during training, and also compare the models at an equal number of updates using the learning curves.
 
 ### Tokenizers
-- Character-tokenizer definition and UNK policy:
-- BPE library/method, vocabulary sizes, and rationale:
-- Data used to train the tokenizers:
+- all tokenizers are built from `train/{en,tr,zh}.txt` read through `load_sentences` (test locked, every read logged). `tokenizer/balanced.txt` has the same character counts as `train/` and was not used directly.
 
 ### Models and training
 - Shared architecture:
