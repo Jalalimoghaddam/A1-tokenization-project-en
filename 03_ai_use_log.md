@@ -54,8 +54,10 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-11-23
 | Asked Claude for a script to try byte-level BPE on a small sample and to help interpret the segmentations. | To see how BPE splits each language before training the real tokenizers. | Made my own prediction first; ran it on mltgpu; interpreted the output with Claude. |
 
-## 2026-11-27
+## 2026-11-2
 | Asked Claude for a reusable script to train byte-level BPE on the training data. | To build the small BPE tokenizer (and later the large one with the same method). | Chose to train through my guarded loader instead of balanced.txt; calculated the number of merges myself; ran it on mltgpu. |
+
+| Reused the BPE training script for the large tokenizer. | To train both BPE tokenizers with the same method. | Calculated the number of merges myself before running; ran it on mltgpu. |
 
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.

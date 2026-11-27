@@ -270,6 +270,13 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Round-trip errors on all training sentences: 0.
 - Saved on mltgpu: `outputs/tokenizers/bpe_small.json` and `bpe_small_settings.json`.
 
+### Task 26: Large BPE tokenizer
+
+- Same script and settings as the small BPE. Run: `python3 -m scripts.train_bpe --vocab-size 10000 --name bpe_large`.
+- Actual vocabulary: 10,000 = 256 bytes + 3 special tokens + 9,741 merges (I calculated 9,741 before running). Special tokens 0/1/2. Round-trip errors on training sentences: 0.
+- Saved on mltgpu: `outputs/tokenizers/bpe_large.json` and `bpe_large_settings.json`.
+- All three tokenizers are ready: character 9,445; small BPE 2,000; large BPE 10,000. Note: the character vocabulary is larger than the small BPE vocabulary.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

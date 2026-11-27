@@ -12,11 +12,11 @@
 
 | Tokenizer | Chosen vocabulary size | Reason for choice | Status |
 |---|---:|---|---|
-| character | 9,443 (all distinct characters in train) | One token per character | Planned |
-| small BPE | 2,000 | Size suggested by the assignment | Tentative |
-| large BPE | 10,000 | Size suggested by the assignment | Tentative |
+| character | 9,445 (9,442 train characters + 3 special) | One token per character seen in train | Built (task 22) |
+| small BPE | 2,000 (256 bytes + 3 special + 1,741 merges) | Suggested by the assignment; byte-level BPE leaves almost all slots for merges | Built (task 25) |
+| large BPE | 10,000 (256 bytes + 3 special + 9,741 merges) | Suggested by the assignment; about 5.6× more merges than small BPE | Built (task 26) |
 
-Note (2026-11-08): The training data has 9,443 distinct characters (en 679, tr 509, zh 9,216). If BPE must first include every single character, a 10,000 vocabulary leaves only ~557 slots for merges, and 2,000 is too small. To revisit in task 24 (e.g. byte-level BPE, which starts from 256 bytes instead of all characters).
+Note (2026-11-27): The vocabulary-size problem from task 11 (9,442 distinct characters) was solved with byte-level BPE, which starts from 256 bytes instead of all characters.
 
 ## Predictions before final results
 1. 1. Expectation (2026-10-10): In the shared BPE vocabulary, Chinese will receive a smaller share of tokens than English and Turkish.
