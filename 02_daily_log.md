@@ -288,6 +288,15 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - `tokenizer/balanced.txt` contains exactly the same 142,345 sentences as train/{en,tr,zh}.txt (order ignored). Open question from task 04 resolved.
 - Tokenizer paths on mltgpu: `outputs/tokenizers/char_vocab.json`, `bpe_small.json`, `bpe_large.json` (+ `_settings.json` files).
 
+## 2026-11-29
+
+### Task 28: Tokenizer statistics on validation
+
+- Added `scripts/tokenizer_stats.py`. Run: `python3 -m scripts.tokenizer_stats`. Output: `outputs/tables/tokenizer_stats.csv` (table copied to the checkpoint template).
+- Prediction 2 (Turkish highest characters per token under large BPE): supported, but only barely (tr 3.223 vs en 3.210, zh 1.25). Before running I changed my guess to English; English and Turkish are practically tied.
+- Surprise: Chinese with small BPE has more tokens than characters (0.897 characters per token), probably because rare Chinese characters are split into several byte tokens.
+- Under large BPE, Chinese still needs ~2.6× as many tokens as English for the same number of characters (supports prediction 1, to be tested in task 56).
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

@@ -65,15 +65,18 @@ Choose one actual validation sentence from each language and show all three toke
 ## Preliminary tokenizer statistics
 | Language | Method | Vocabulary size | Total tokens | Mean tokens/sentence | Unicode characters/token |
 |---|---|---:|---:|---:|---:|
-| English | character | | | | |
-| English | small BPE | | | | |
-| English | large BPE | | | | |
-| Turkish | character | | | | |
-| Turkish | small BPE | | | | |
-| Turkish | large BPE | | | | |
-| Chinese | character | | | | |
-| Chinese | small BPE | | | | |
-| Chinese | large BPE | | | | |
+| English | character | 9,445 | 368,269 | 81.12 | 1.000 |
+| English | small BPE | 2,000 | 163,815 | 36.08 | 2.248 |
+| English | large BPE | 10,000 | 114,717 | 25.27 | 3.210 |
+| Turkish | character | 9,445 | 368,383 | 98.63 | 1.000 |
+| Turkish | small BPE | 2,000 | 168,838 | 45.20 | 2.182 |
+| Turkish | large BPE | 10,000 | 114,292 | 30.60 | 3.223 |
+| Chinese | character | 9,445 | 368,266 | 38.55 | 1.000 |
+| Chinese | small BPE | 2,000 | 410,358 | 42.95 | 0.897 |
+| Chinese | large BPE | 10,000 | 294,663 | 30.84 | 1.250 |
+
+Validation set. Characters counted in the original text (spaces included); no EOS added. Source: `outputs/tables/tokenizer_stats.csv`.
+
 
 ## Preliminary curve
 - Curve type (training/validation loss):
@@ -81,9 +84,9 @@ Choose one actual validation sentence from each language and show all three toke
 - Run settings and number of updates at this point:
 
 ## An interesting observation so far
-- Direct observation:
-- Why it interests me:
-- Preliminary interpretation (write “uncertain” if unsure):
+- Direct observation: with small BPE, Chinese needs more tokens (410,358) than with the character tokenizer (368,266); characters per token is 0.897, below 1.
+- Why it interests me: BPE is supposed to make sequences shorter, but for Chinese the small BPE makes them longer.
+- Preliminary interpretation (uncertain): byte-level BPE splits rare Chinese characters into 2–3 byte tokens; with only 1,741 merges, many Chinese characters are not merged back into one token.
 
 ## Question for the final experiments
 - Question:
