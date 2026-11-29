@@ -42,25 +42,26 @@ Note (2026-11-27): The vocabulary-size problem from task 11 (9,442 distinct char
 | large BPE | | | | | |
 
 ## Tokenization examples
-Choose one actual validation sentence from each language and show all three tokenizations. Record the sentence source/ID; do not move a test sentence here.
+## Tokenization examples
+Validation sentences, chosen from short candidates (30–60 characters) shown by `python3 -m scripts.show_examples`. Tokens are separated by " | "; a leading space belongs to the token. "�" is a byte fragment of a Chinese character that was not merged.
 
 ### English
-- Sentence:
-- character:
-- small BPE:
-- large BPE:
+- Sentence (valid/en.txt line 0): She played in two matches at this championship.
+- character (47 tokens): one token per character
+- small BPE (18 tokens): `She | play | ed | in | two | m | at | c | he | s | at | this | ch | amp | ions | h | ip | .`
+- large BPE (11 tokens): `She | played | in | two | mat | ches | at | this | ch | ampionship | .`
 
 ### Turkish
-- Sentence:
-- character:
-- small BPE:
-- large BPE:
+- Sentence (valid/tr.txt line 2): Kayseri iline 54 km, Bünyan ilçesine 19 km uzaklıktadır.
+- character (56 tokens): one token per character
+- small BPE (25 tokens): `K | ay | s | eri | il | ine | 5 | 4 | km | , | B | ün | y | an | il | ç | es | ine | 19 | km | uz | ak | lık | tadır | .`
+- large BPE (16 tokens): `K | ays | eri | iline | 5 | 4 | km | , | B | ün | yan | ilçesine | 19 | km | uzaklıktadır | .`
 
 ### Chinese
-- Sentence:
-- character:
-- small BPE:
-- large BPE:
+- Sentence (valid/zh.txt line 1): 藝術家會在作品中控制灰分的百分比，若降低灰的比例，控制的程度更高 Ford & Impey, 46-50 。
+- character (54 tokens): one token per character
+- small BPE (50 tokens): `� | � | 術 | 家 | 會 | 在 | 作 | 品 | 中 | 控 | 制 | � | � | 分 | 的 | 百 | 分 | 比 | ， | � | � | 降 | 低 | � | � | 的 | 比 | 例 | ， | 控 | 制 | 的 | 程 | 度 | 更 | 高 | F | ord | & | I | m | p | ey | , | 4 | 6 | - | 50 | 。`
+- large BPE (36 tokens): `藝術 | 家 | 會在 | 作品 | 中 | 控制 | 灰 | 分 | 的 | 百 | 分 | 比 | ， | 若 | 降低 | 灰 | 的 | 比例 | ， | 控制 | 的 | 程度 | 更 | 高 | F | ord | & | I | mp | ey | , | 4 | 6 | - | 50 | 。`
 
 ## Preliminary tokenizer statistics
 | Language | Method | Vocabulary size | Total tokens | Mean tokens/sentence | Unicode characters/token |

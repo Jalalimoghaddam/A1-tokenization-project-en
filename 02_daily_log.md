@@ -297,6 +297,13 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Surprise: Chinese with small BPE has more tokens than characters (0.897 characters per token), probably because rare Chinese characters are split into several byte tokens.
 - Under large BPE, Chinese still needs ~2.6× as many tokens as English for the same number of characters (supports prediction 1, to be tested in task 56).
 
+### Task 29: Tokenization examples
+
+- Added `scripts/show_examples.py` (shows 4 short validation sentences per language with all three tokenizers). Run: `python3 -m scripts.show_examples`.
+- Chosen for the checkpoint: en line 0, tr line 2, zh line 1 (copied into 05_checkpoint_template.md).
+- Quick observations: large BPE keeps longer English words (championship) and whole Turkish word forms (uzaklıktadır), while small BPE splits Turkish into suffix-like pieces (uz|ak|lık|tadır). Large BPE learns two-character Chinese words (藝術, 作品, 控制); small BPE leaves several Chinese characters as byte fragments.
+- Numbers are split by frequency, not by meaning (e.g. 1299 → 1 | 29 | 9 under large BPE, valid/en line 7).
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

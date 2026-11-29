@@ -61,9 +61,11 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude what evidence shows the tokenizers used only train, and for a script to collect it. | To document that no validation/test data leaked into the vocabularies. | Ran the check on mltgpu; investigated the "mentions test" flag and found it was only a printed label. |
 
-## 2026-11-28
+## 2026-11-29
 
 | Asked Claude for a script to compute tokenizer statistics on validation and to help interpret them. | To fill the 9-row statistics table and check prediction 2. | Made a guess before running; ran it on mltgpu; found the Chinese small-BPE result (more tokens than characters) with Claude's help. |
+
+| Asked Claude for a script to show validation sentences with all three tokenizers, and asked it to choose the checkpoint examples. | Reading the long terminal output was hard for me. | Claude chose one sentence per language and formatted the examples; I copied them into the checkpoint template. |
 
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
