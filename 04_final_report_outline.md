@@ -65,6 +65,14 @@
 ### Tokenizers
 - all tokenizers are built from `train/{en,tr,zh}.txt` read through `load_sentences` (test locked, every read logged). `tokenizer/balanced.txt` has the same character counts as `train/` and was not used directly.
 
+### Interpretation of segmentations (task 30) — observations, not proven causes
+
+- One rule seems to explain most patterns: BPE merges the most frequent pairs first, and the number of merges is limited (1,741 small, 9,741 large).
+- Turkish: small BPE splits words at suffix-like boundaries (uz | ak | lık | tadır). Suffixes such as "lık" and "tadır" occur attached to many different stems, so they are more frequent than any single stem or full word form and are merged early. Large BPE has enough merges left to reach less frequent full forms (uzaklıktadır as one token).
+- Chinese: frequent characters (e.g. 家) are single tokens even in small BPE, while less frequent characters (e.g. 藝) remain split into byte fragments. Large BPE also learns frequent two-character words (藝術, 作品, 控制).
+- Possible factor (uncertain): Chinese Wikipedia mixes traditional and simplified forms (藝 / 艺), which may split the frequency of one character between two forms.
+- Numbers are split by frequency, not by value (1299 → 1 | 29 | 9 under large BPE).
+
 ### Models and training
 - Shared architecture:
 - Were input/output embeddings tied? If so, how did parameter counting avoid counting shared weights twice?

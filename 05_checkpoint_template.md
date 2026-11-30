@@ -90,8 +90,8 @@ Validation set. Characters counted in the original text (spaces included); no EO
 - Preliminary interpretation (uncertain): byte-level BPE splits rare Chinese characters into 2–3 byte tokens; with only 1,741 merges, many Chinese characters are not merged back into one token.
 
 ## Question for the final experiments
-- Question:
-- What result would help answer it?
+- Question: Small BPE makes Chinese sequences longer than the character tokenizer (0.897 characters per token). Does this make the small-BPE model worse than the character model on Chinese BPC?
+- What result would help answer it? Chinese test BPC of the character vs. small-BPE models (task 53), together with the vocabulary allocation for Chinese (task 56).
 
 ## Changes after this checkpoint
 | Date | Change in hypothesis/method | Why did it change? | Evidence/help that influenced it |

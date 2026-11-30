@@ -67,6 +67,9 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude for a script to show validation sentences with all three tokenizers, and asked it to choose the checkpoint examples. | Reading the long terminal output was hard for me. | Claude chose one sentence per language and formatted the examples; I copied them into the checkpoint template. |
 
+## 2026-11-30
+| Asked Claude to guide me with questions to interpret the tokenizations. | To explain the segmentations myself before the checkpoint. | Answered the questions myself (with a shopping-list analogy for limited merges); Claude formatted my answers as report notes and suggested the traditional/simplified hypothesis. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.
