@@ -50,5 +50,20 @@
 - The model must never see future tokens, otherwise it would just copy the answer. This is done with a **causal mask**.
 - **Decoder-only Transformer** = a model that reads left to right and only sees the past. The assignment requires this type (like GPT).
 
+## 4. How a decoder-only language model predicts the next token (task 31)
 
+```text
+ ① tokenizer      →  text → IDs
+ ② embedding      →  ID → 256 numbers  +  position (0–255) → 256 numbers, added
+ ③ Transformer ×2 →  each token gathers info from tokens on its LEFT (attention + causal mask)
+ ④ output layer   →  one score for every token in the vocabulary
+ ⑤ softmax        →  scores → probabilities (sum = 100%)
+    training      →  loss = how far the probability of the correct next token is from 100%
+```
+
+
+- Position embedding: without it, "the cat ate the mouse" and "the mouse ate the cat" have the same tokens. A second table (256 rows, one per position, because context length = 256) is added to the token embedding. It is the same size in all three models.
+- Attention: like students in a row who can only ask the students on their LEFT; each token decides which earlier tokens to listen to most. The first token in a chunk can only see itself, so it is the hardest to predict. With packing, the first token of a sentence can see the previous sentence if it is in the same chunk.
+- Output layer: one score per vocabulary token (character 9,445; small BPE 2,000; large BPE 10,000), so a bigger vocabulary means a bigger output layer (parameter counts in task 38).
+- Loss: training pushes the probability of the correct next token towards 100%. BPC (later) is built from this loss, normalised per character.
 </div>

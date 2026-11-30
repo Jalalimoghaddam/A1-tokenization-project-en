@@ -70,6 +70,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-11-30
 | Asked Claude to guide me with questions to interpret the tokenizations. | To explain the segmentations myself before the checkpoint. | Answered the questions myself (with a shopping-list analogy for limited merges); Claude formatted my answers as report notes and suggested the traditional/simplified hypothesis. |
 
+| Asked Claude to explain step by step how a decoder-only Transformer predicts the next token. | To be able to explain the model myself before implementing it. | Answered guiding questions (word order → position, first token in a chunk, size of the output layer, direction of training); wrote concept notes. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

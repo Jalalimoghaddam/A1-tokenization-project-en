@@ -304,6 +304,11 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Quick observations: large BPE keeps longer English words (championship) and whole Turkish word forms (uzaklıktadır), while small BPE splits Turkish into suffix-like pieces (uz|ak|lık|tadır). Large BPE learns two-character Chinese words (藝術, 作品, 控制); small BPE leaves several Chinese characters as byte fragments.
 - Numbers are split by frequency, not by meaning (e.g. 1299 → 1 | 29 | 9 under large BPE, valid/en line 7).
 
+## 2026-11-30
+### Task 31: How a decoder-only LM predicts the next token
+
+- Worked through the model as a five-station pipeline with guiding questions (position embedding, attention with causal mask, output layer, softmax, loss). Notes in 06_concept_notes.md.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]
