@@ -16,4 +16,4 @@ class Embeddings(nn.Module):
         positions = torch.arange(seq_len, device=ids.device)           # 0, 1, 2, ..., seq_len-1
         tok = self.token_emb(ids)                                       # (batch, seq_len, hidden)
         pos = self.pos_emb(positions)                                   # (seq_len, hidden)
-        return token + pos
+        return tok + pos
