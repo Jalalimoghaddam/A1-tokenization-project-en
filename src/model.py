@@ -35,3 +35,35 @@ class CausalSelfAttention(nn.Module):
                           diagonal=1)
         out, weights = self.attn(x, x, x, attn_mask=mask if use_mask else None)
         return out, weights          # out: (batch, seq_len, hidden); weights: (batch, seq_len, seq_len)
+class FeedForward(nn.Module):
+    """Station 3 (part 2): each token 'thinks alone': 256 -> 1024 -> 256."""
+
+    def __init__(self, hidden_size, ff_size, dropout):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(hidden_size, ff_size),    # expand: 256 -> 1024
+            nn.GELU(),                          # a non-linear "bend"
+            nn.Linear(ff_size, hidden_size),    # shrink back: 1024 -> 256
+            nn.Dropout(dropout),
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+
+class DecoderBlock(nn.Module):
+    """One Transformer block: attention + feed-forward, each with LayerNorm and a residual."""
+
+    def __init__(self, hidden_size, n_heads, ff_size, dropout):
+        super().__init__()
+        self.norm1 = nn.LayerNorm(hidden_size)
+        self.attn = CausalSelfAttention(hidden_size, n_heads, dropout)
+        self.drop = nn.Dropout(dropout)
+        self.norm2 = nn.LayerNorm(hidden_size)
+        self.ff = FeedForward(hidden_size, ff_size, dropout)
+
+    def forward(self, x):
+        attn_out, _ = self.attn(self.norm1(x))
+        x = x + self.drop(attn_out)        # residual 1: original + changes from attention
+        x = x + self.ff(self.norm2(x))     # residual 2: original + changes from feed-forward
+        return x
