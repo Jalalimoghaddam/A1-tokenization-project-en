@@ -17,3 +17,21 @@ class Embeddings(nn.Module):
         tok = self.token_emb(ids)                                       # (batch, seq_len, hidden)
         pos = self.pos_emb(positions)                                   # (seq_len, hidden)
         return tok + pos
+
+
+class CausalSelfAttention(nn.Module):
+    """Station 3 (part 1): multi-head self-attention with a causal mask."""
+
+    def __init__(self, hidden_size, n_heads, dropout):
+        super().__init__()
+        self.attn = nn.MultiheadAttention(hidden_size, n_heads,
+                                          dropout=dropout, batch_first=True)
+
+    def forward(self, x, use_mask=True):
+        # x: (batch, seq_len, hidden)
+        seq_len = x.shape[1]
+        # True above the diagonal = the ✗ cells (future tokens are hidden)
+        mask = torch.triu(torch.ones(seq_len, seq_len, dtype=torch.bool, device=x.device),
+                          diagonal=1)
+        out, weights = self.attn(x, x, x, attn_mask=mask if use_mask else None)
+        return out, weights          # out: (batch, seq_len, hidden); weights: (batch, seq_len, seq_len)
