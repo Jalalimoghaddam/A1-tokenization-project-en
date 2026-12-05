@@ -75,6 +75,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-12-05
 | Asked Claude to explain tensor shapes, nn.Embedding and adding position embeddings with small examples. | To implement station 2 of the model. | Predicted the output shape myself; asked follow-up questions (row lookup, element-wise addition, weights vs. results); ran the shape test on mltgpu. |
 
+| Asked Claude to explain attention and the causal mask step by step, and for a test showing future tokens are hidden. | To implement and verify the attention part of the decoder block. | Filled in the mask table and predicted the test result myself; ran the test (with a no-mask control) on mltgpu. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

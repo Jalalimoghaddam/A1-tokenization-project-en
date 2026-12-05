@@ -60,7 +60,13 @@
  ⑤ softmax        →  scores → probabilities (sum = 100%)
     training      →  loss = how far the probability of the correct next token is from 100%
 ```
+## 5. Attention and the causal mask (task 33)
 
+- Attention table: each row = a token that looks; each column = a token that is seen. Causal mask: only itself and earlier tokens (✓), never later ones (✗) → a lower triangle.
+- Within the allowed tokens, each token gives percentages (sum 100%); its new 256 numbers are a mix of the others' numbers. The first token can only give 100% to itself.
+- Implementation: hidden scores are set to −∞ before softmax, so they get 0%.
+- Multi-head: 4 attention calculations in parallel, each with its own percentages, then combined.
+- Test idea: change only the last token; earlier outputs must stay the same.
 
 - Position embedding: without it, "the cat ate the mouse" and "the mouse ate the cat" have the same tokens. A second table (256 rows, one per position, because context length = 256) is added to the token embedding. It is the same size in all three models.
 - Attention: like students in a row who can only ask the students on their LEFT; each token decides which earlier tokens to listen to most. The first token in a chunk can only see itself, so it is the hardest to predict. With packing, the first token of a sentence can see the previous sentence if it is in the same chunk.

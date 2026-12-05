@@ -318,6 +318,14 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Result: input (2, 5) → output (2, 5, 256) for all three vocabulary sizes (as I predicted); full context (2, 256) → (2, 256, 256). All tests passed.
 - Learned: nn.Embedding is a row lookup; the two tables are weights, while their sum is recomputed for every input; broadcasting adds the same position rows to every chunk in the batch.
 
+### Task 33: Causal self-attention and mask test
+
+- Added `CausalSelfAttention` to `src/model.py`: `nn.MultiheadAttention` (4 heads, batch_first) with a triangular mask (`torch.triu(..., diagonal=1)`; True = hidden future positions).
+- Added `scripts/test_causal_mask.py`. Run: `python3 -m scripts.test_causal_mask`.
+- Test: two inputs that differ only in the last token. With the mask, outputs at positions 0–2 are identical and only position 3 differs (as I predicted). Control without the mask: all positions differ.
+- Attention weights with the mask form a lower triangle (first row 100%, zeros above the diagonal). The last row is the same with and without the mask, because the last token sees all tokens anyway.
+- Weights are from an untrained model, so the percentages have no meaning yet.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]
