@@ -77,6 +77,10 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude to explain attention and the causal mask step by step, and for a test showing future tokens are hidden. | To implement and verify the attention part of the decoder block. | Filled in the mask table and predicted the test result myself; ran the test (with a no-mask control) on mltgpu. |
 
+
+| Asked Claude to explain residual connections, feed-forward, LayerNorm and dropout, and for a forward test of a full block. | To complete the decoder block. | Reasoned about residuals (post-editing analogy) and the feed-forward output size myself; ran the tests on mltgpu. |
+
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

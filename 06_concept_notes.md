@@ -68,6 +68,15 @@
 - Multi-head: 4 attention calculations in parallel, each with its own percentages, then combined.
 - Test idea: change only the last token; earlier outputs must stay the same.
 
+
+## 6. The rest of the decoder block (task 34)
+
+- Residual: x = x + change, like post-editing (original text + suggested changes) instead of rewriting from scratch; protects the original information while weights are still random.
+- Feed-forward: each token "thinks alone": 256 → 1024 → 256. It must return 256 numbers because the residual adds it element-wise to x.
+- LayerNorm: keeps each token's numbers at a reasonable scale (like setting the volume before recording).
+- Dropout: randomly zeros 10% in training only; off in evaluation.
+
+
 - Position embedding: without it, "the cat ate the mouse" and "the mouse ate the cat" have the same tokens. A second table (256 rows, one per position, because context length = 256) is added to the token embedding. It is the same size in all three models.
 - Attention: like students in a row who can only ask the students on their LEFT; each token decides which earlier tokens to listen to most. The first token in a chunk can only see itself, so it is the hardest to predict. With packing, the first token of a sentence can see the previous sentence if it is in the same chunk.
 - Output layer: one score per vocabulary token (character 9,445; small BPE 2,000; large BPE 10,000), so a bigger vocabulary means a bigger output layer (parameter counts in task 38).

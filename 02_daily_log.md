@@ -326,6 +326,13 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Attention weights with the mask form a lower triangle (first row 100%, zeros above the diagonal). The last row is the same with and without the mask, because the last token sees all tokens anyway.
 - Weights are from an untrained model, so the percentages have no meaning yet.
 
+### Task 34: Full decoder block
+
+- Added `FeedForward` (256 → 1024 → 256 with GELU and dropout) and `DecoderBlock` (LayerNorm → attention → dropout → residual; LayerNorm → feed-forward → residual) to `src/model.py`.
+- Added `scripts/test_block.py`. Run: `python3 -m scripts.test_block`.
+- Results with 2 stacked blocks: shape kept (2, 5, 256) and (2, 256, 256); dropout active only in train mode; causal mask still holds (positions 0–2 SAME, position 3 DIFFERENT).
+- Reason the mask still holds: feed-forward and LayerNorm process each token alone; only attention mixes tokens.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]
