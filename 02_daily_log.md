@@ -309,6 +309,15 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 
 - Worked through the model as a five-station pipeline with guiding questions (position embedding, attention with causal mask, output layer, softmax, loss). Notes in 06_concept_notes.md.
 
+## 2026-12-05
+
+### Task 32: Embedding layer and shape test
+
+- Added `src/model.py` with `Embeddings`: token embedding (`nn.Embedding(vocab_size, 256)`) + position embedding (`nn.Embedding(256, 256)`), added element-wise.
+- Added `scripts/test_shapes.py`. Run: `python3 -m scripts.test_shapes`.
+- Result: input (2, 5) → output (2, 5, 256) for all three vocabulary sizes (as I predicted); full context (2, 256) → (2, 256, 256). All tests passed.
+- Learned: nn.Embedding is a row lookup; the two tables are weights, while their sum is recomputed for every input; broadcasting adds the same position rows to every chunk in the batch.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

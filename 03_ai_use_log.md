@@ -72,6 +72,9 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude to explain step by step how a decoder-only Transformer predicts the next token. | To be able to explain the model myself before implementing it. | Answered guiding questions (word order → position, first token in a chunk, size of the output layer, direction of training); wrote concept notes. |
 
+## 2026-12-05
+| Asked Claude to explain tensor shapes, nn.Embedding and adding position embeddings with small examples. | To implement station 2 of the model. | Predicted the output shape myself; asked follow-up questions (row lookup, element-wise addition, weights vs. results); ran the shape test on mltgpu. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.
