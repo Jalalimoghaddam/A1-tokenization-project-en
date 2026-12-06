@@ -333,6 +333,18 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Results with 2 stacked blocks: shape kept (2, 5, 256) and (2, 256, 256); dropout active only in train mode; causal mask still holds (positions 0–2 SAME, position 3 DIFFERENT).
 - Reason the mask still holds: feed-forward and LayerNorm process each token alone; only attention mixes tokens.
 
+
+## 2026-12-06
+
+### Task 35: Output layer and logits
+
+- Added `LanguageModel` to `src/model.py`: embeddings → 2 decoder blocks → final LayerNorm → `nn.Linear(hidden_size, vocab_size)`.
+- Added `scripts/test_logits.py`. Run: `python3 -m scripts.test_logits`.
+- Results: logits shape (2, 5, vocab_size) for all three models (9,445 / 2,000 / 10,000); softmax probabilities sum to 1.
+- First mistake: I said 256 scores; corrected: 256 numbers go IN, vocab_size scores come OUT. Also: nn.Linear(in, out) — the order matters.
+- The model is complete but untrained.
+
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

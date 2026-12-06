@@ -80,6 +80,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude to explain residual connections, feed-forward, LayerNorm and dropout, and for a forward test of a full block. | To complete the decoder block. | Reasoned about residuals (post-editing analogy) and the feed-forward output size myself; ran the tests on mltgpu. |
 
+## 2026-12-06
+| Asked Claude to guide me in adding the output layer and testing the logits. | To complete the model (stations 4 and 5). | Worked out the nn.Linear sizes myself (corrected the order); ran the logits test on mltgpu. |
 
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
