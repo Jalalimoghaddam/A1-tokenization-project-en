@@ -67,3 +67,20 @@ class DecoderBlock(nn.Module):
         x = x + self.drop(attn_out)        # residual 1: original + changes from attention
         x = x + self.ff(self.norm2(x))     # residual 2: original + changes from feed-forward
         return x
+class LanguageModel(nn.Module):
+    """The full decoder-only LM: stations 2, 3 and 4."""
+
+    def __init__(self, vocab_size, hidden_size, n_layers, n_heads, ff_size, dropout, context_length):
+        super().__init__()
+        self.embeddings = Embeddings(vocab_size, hidden_size, context_length)      # station 2
+        self.blocks = nn.Sequential(*[DecoderBlock(hidden_size, n_heads, ff_size, dropout)
+                                      for _ in range(n_layers)])                     # station 3
+        self.norm = nn.LayerNorm(hidden_size)
+        self.output = nn.Linear(hidden_size, vocab_size)                            # station 4
+
+    def forward(self, ids):
+        # ids: (batch, seq_len)  ->  logits: (batch, seq_len, vocab_size)
+        x = self.embeddings(ids)
+        x = self.blocks(x)
+        x = self.norm(x)
+        return self.output(x)
