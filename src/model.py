@@ -83,6 +83,13 @@ class LanguageModel(nn.Module):
             # one shared table: the output layer uses the input embedding table
             self.output.weight = self.embeddings.token_emb.weight
 
+        if tie_weights:
+            # one shared table: the output layer uses the input embedding table
+            self.output.weight = self.embeddings.token_emb.weight
+        # start embeddings with small numbers (std 0.02, as in GPT models)
+        nn.init.normal_(self.embeddings.token_emb.weight, std=0.02)
+        nn.init.normal_(self.embeddings.pos_emb.weight, std=0.02)
+
     def forward(self, ids):
         # ids: (batch, seq_len)  ->  logits: (batch, seq_len, vocab_size)
         x = self.embeddings(ids)
