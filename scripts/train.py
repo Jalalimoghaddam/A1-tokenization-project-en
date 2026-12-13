@@ -61,7 +61,7 @@ optimizer = torch.optim.AdamW(model.parameters(), lr=t["learning_rate"])
 ckpt_path = os.path.join(run_dir, "checkpoint.pt")
 start_epoch, updates, best_valid = 1, 0, float("inf")
 if os.path.exists(ckpt_path):
-    ckpt = torch.load(ckpt_path, map_location=device)
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
     model.load_state_dict(ckpt["model"])
     optimizer.load_state_dict(ckpt["optimizer"])
     start_epoch, updates, best_valid = ckpt["epoch"] + 1, ckpt["updates"], ckpt["best_valid"]
@@ -93,10 +93,11 @@ if not os.path.exists(metrics_path):
     with open(metrics_path, "w", newline="") as f:
         csv.writer(f).writerow(["epoch", "updates", "train_loss", "valid_loss", "lr", "seconds"])
 
-generator = torch.Generator().manual_seed(config["seed"])
+
 model.train()
 for epoch in range(start_epoch, epochs + 1):
     start = time.time()
+    generator = torch.Generator().manual_seed(config["seed"] + epoch)    # same order per epoch, even after resume
     order = torch.randperm(len(train_chunks), generator=generator)       # shuffle
     epoch_loss, epoch_batches, window = 0.0, 0, []
     for i in range(0, len(order), t["batch_size"]):
