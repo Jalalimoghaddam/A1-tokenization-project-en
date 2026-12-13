@@ -384,6 +384,14 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Budget estimate (train ≈ 8× validation tokens, 256 new tokens per chunk, batch 32): character ~1,100 updates/epoch, small BPE ~740, large BPE ~530. From the smoke test, ~10 s per 100 updates → about 2 minutes per epoch for the character model.
 - Overfitting is controlled by evaluating on validation after every epoch and keeping the best epoch (same rule for all models). Test is not used for this choice.
 
+### Task 41: Training loop
+
+- Added `src/tokenizer_io.py` (same interface for all three tokenizers) and `scripts/train.py`. Run: `CUDA_VISIBLE_DEVICES=<free GPU> python3 -m scripts.train --tokenizer {char,bpe_small,bpe_large}`.
+- Each epoch: shuffle train chunks (seed + epoch number), batches of 32, loss → backward → gradient clipping → step; train loss logged every 100 updates; after the epoch: validation loss on all validation chunks (token-weighted average, padding excluded), a row in `metrics.csv`, a resumable checkpoint (epoch, updates, model, optimizer, best valid loss), and `best_model.pt` if validation loss improved. The exact config is saved as `config.json` in the run folder.
+- Output folder: `outputs/runs/<tokenizer>/` (log.txt, metrics.csv, config.json, checkpoint.pt, best_model.pt).
+- Test run (small BPE, 2,000 sentences per language): epoch 1 → valid loss 6.505; resumed for epoch 2 → valid loss 6.232, updates continued from 31 to 62.
+- Fixes during testing: `torch.load(..., weights_only=True)` (removes a FutureWarning); per-epoch shuffle seed, so a resumed run uses the same order as an uninterrupted run.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

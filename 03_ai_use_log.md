@@ -94,6 +94,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude to help finalize the training settings and estimate the training budget. | To lock one config for all three models. | Calculated updates per epoch and time myself (with help on units); wrote the training section of the config myself; locked it in commit 2c703f4. |
 
+| Asked Claude for a training loop with validation, logging and resumable checkpoints, and to explain what a checkpoint must contain. | To train the three models with the locked config. | Ran a short test and a resume test on mltgpu; Claude found and fixed a shuffle-on-resume issue and a torch.load warning. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.
