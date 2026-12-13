@@ -37,9 +37,11 @@ Note (2026-11-27): The vocabulary-size problem from task 11 (9,442 distinct char
 ## Preliminary model parameter counts
 | Model | Total parameters | Input embedding | Output vocabulary layer | Tied weights? | Exact or estimated? |
 |---|---:|---:|---:|---|---|
-| character | | | | | |
-| small BPE | | | | | |
-| large BPE | | | | | |
+| character | 4,072,933 | 2,417,920 | shared weights + 9,445 bias | Yes | Exact (counted in code) |
+| small BPE | 2,159,568 | 512,000 | shared weights + 2,000 bias | Yes | Exact (counted in code) |
+| large BPE | 4,215,568 | 2,560,000 | shared weights + 10,000 bias | Yes | Exact (counted in code) |
+
+Total = V × 257 + 1,645,568. The non-vocabulary part (position table, 2 Transformer blocks, final LayerNorm: 1,645,568) is identical in all three models. Shared weights are counted once. Source: `outputs/tables/param_counts.csv`.
 
 ## Tokenization examples
 ## Tokenization examples

@@ -362,6 +362,14 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Limitation: less flexibility, because one table must serve both reading and predicting.
 - Parameter formula (shared weights counted once): total = V × 257 + 1,645,568 (V × 256 shared table + V output bias + identical non-vocabulary part). To verify with code in task 38.
 
+### Task 38: Parameter counts
+
+- Added `scripts/param_counts.py`. Run: `python3 -m scripts.param_counts`. Output: `outputs/tables/param_counts.csv`.
+- Results: character 4,072,933; small BPE 2,159,568; large BPE 4,215,568. The formula from task 37 matched all three.
+- Vocabulary-dependent share: character 59.6%, small BPE 23.8%, large BPE 61.0%.
+- Interpretation note: the character model is ~1.9× the small-BPE model (because of ~9,200 Chinese characters), but the Transformer part is identical in all models; extra parameters are only in the token table.
+- My estimate before running: first only the embedding (512,000); with the fixed part ≈ 2.2 million.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

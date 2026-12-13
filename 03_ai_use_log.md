@@ -88,6 +88,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude to explain weight tying, what "flexibility" means, how a shared table is used in two places, and whether it hurts training. | To decide whether to tie the embeddings. | Asked follow-up questions until I understood; chose tied weights myself; Claude provided the parameter formula, to be verified in task 38. |
 
+| Asked Claude for a script to count parameters and check the formula. | To fill the parameter table for the checkpoint. | Estimated the small-BPE total first; ran the script on mltgpu; formula matched for all three models. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.
