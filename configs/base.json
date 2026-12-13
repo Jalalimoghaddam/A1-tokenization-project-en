@@ -10,6 +10,7 @@
     "n_heads": 4,
     "ff_size": 1024,
     "dropout": 0.1,
-    "context_length": 256
+    "context_length": 256,
+      "tie_weights": true
   }
 }

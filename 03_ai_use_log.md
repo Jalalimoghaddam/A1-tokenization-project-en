@@ -86,6 +86,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-12-13
 | Asked Claude to explain the target shift and padding in the loss, and for a test. | To make the loss computable and correct. | Worked out the shift and the 257-token chunk size myself (after one wrong try); corrected my idea about penalizing PAD; ran the tests on mltgpu. |
 
+| Asked Claude to explain weight tying, what "flexibility" means, how a shared table is used in two places, and whether it hurts training. | To decide whether to tie the embeddings. | Asked follow-up questions until I understood; chose tied weights myself; Claude provided the parameter formula, to be verified in task 38. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

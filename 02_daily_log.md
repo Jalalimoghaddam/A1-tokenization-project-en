@@ -354,6 +354,14 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - To get 256 inputs, chunks of 257 tokens are cut from the packed text.
 - I first answered that PAD should be penalized; corrected: PAD positions are ignored completely (a penalty would also train on them).
 
+
+### Task 37: Weight tying
+
+- Decision: tie the input embedding and the output layer (one shared V × 256 table), for all three models. Added `"tie_weights": true` to `configs/base.json` and a `tie_weights` option in `LanguageModel`.
+- Reasons: small training data; many rare tokens (e.g. Chinese characters) get learning signal from both input and output; fewer parameters; smaller size differences between the three models. Research on LMs (Press & Wolf, 2017) reports that tying usually helps or does not hurt.
+- Limitation: less flexibility, because one table must serve both reading and predicting.
+- Parameter formula (shared weights counted once): total = V × 257 + 1,645,568 (V × 256 shared table + V output bias + identical non-vocabulary part). To verify with code in task 38.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

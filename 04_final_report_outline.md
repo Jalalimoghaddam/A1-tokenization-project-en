@@ -97,6 +97,11 @@
 | T7 | Error analysis | sentence, language, tokenization per model, sentence-level BPC per model | selected test sentences | 60 |
 
 
+### Weight tying (task 37)
+
+- Input and output embeddings are tied in all three models. Shared weights are counted once: total parameters = V × 257 + 1,645,568.
+
+
 ## 3. Tokenization results
 | Language | Tokenizer | Vocabulary size | Total validation tokens | Tokens/sentence | Unicode characters/token |
 |---|---|---:|---:|---:|---:|
