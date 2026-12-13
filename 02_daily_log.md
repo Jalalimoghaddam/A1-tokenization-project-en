@@ -344,6 +344,15 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - First mistake: I said 256 scores; corrected: 256 numbers go IN, vocab_size scores come OUT. Also: nn.Linear(in, out) — the order matters.
 - The model is complete but untrained.
 
+## 2026-12-13
+
+### Task 36: Target shift and padding-free loss
+
+- Added `src/loss.py`: `make_inputs_and_targets` (inputs = chunk[:, :-1], targets = chunk[:, 1:]) and `lm_loss` (cross-entropy with `ignore_index=0` for <pad>).
+- Added `scripts/test_loss.py`. Run: `python3 -m scripts.test_loss`.
+- Results: (1) shift correct; (2) untrained loss 7.538 vs. random guessing ln(2000) = 7.601; (3) loss with PAD targets = loss on real targets only (7.4739), so padding is excluded.
+- To get 256 inputs, chunks of 257 tokens are cut from the packed text.
+- I first answered that PAD should be penalized; corrected: PAD positions are ignored completely (a penalty would also train on them).
 
 ## Daily entry template (copy once for each day you work on the project)
 

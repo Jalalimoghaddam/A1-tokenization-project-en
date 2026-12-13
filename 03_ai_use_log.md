@@ -83,6 +83,9 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-12-06
 | Asked Claude to guide me in adding the output layer and testing the logits. | To complete the model (stations 4 and 5). | Worked out the nn.Linear sizes myself (corrected the order); ran the logits test on mltgpu. |
 
+## 2026-12-13
+| Asked Claude to explain the target shift and padding in the loss, and for a test. | To make the loss computable and correct. | Worked out the shift and the 257-token chunk size myself (after one wrong try); corrected my idea about penalizing PAD; ran the tests on mltgpu. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

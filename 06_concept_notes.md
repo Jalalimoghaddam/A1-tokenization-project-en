@@ -76,6 +76,12 @@
 - LayerNorm: keeps each token's numbers at a reasonable scale (like setting the volume before recording).
 - Dropout: randomly zeros 10% in training only; off in evaluation.
 
+## 7. Targets and loss (task 36)
+
+- Shift: targets are the inputs moved one step left. A chunk of N tokens gives N−1 prediction questions; for 256 inputs, cut chunks of 257.
+- Padding is ignored completely (not penalized, not rewarded), like unprinted exam questions removed from the exam.
+- An untrained model has loss ≈ ln(vocab size) (random guessing): ln(2000) ≈ 7.6.
+
 
 - Position embedding: without it, "the cat ate the mouse" and "the mouse ate the cat" have the same tokens. A second table (256 rows, one per position, because context length = 256) is added to the token embedding. It is the same size in all three models.
 - Attention: like students in a row who can only ask the students on their LEFT; each token decides which earlier tokens to listen to most. The first token in a chunk can only see itself, so it is the hardest to predict. With packing, the first token of a sentence can see the previous sentence if it is in the same chunk.
