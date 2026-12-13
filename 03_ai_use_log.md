@@ -92,6 +92,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-12-14
 | Asked Claude for a GPU smoke test and why the initial loss was 175 instead of 7.6. | To check that training works on the GPU before the real runs. | I identified that weight tying was the change since the last correct test; Claude explained the initialization cause and the fix; I re-ran the test on mltgpu. |
 
+| Asked Claude to help finalize the training settings and estimate the training budget. | To lock one config for all three models. | Calculated updates per epoch and time myself (with help on units); wrote the training section of the config myself; locked it in commit 2c703f4. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

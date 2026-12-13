@@ -378,6 +378,11 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Device: cuda, NVIDIA GeForce GTX 1080 Ti. 100 updates in 4.9 s; max GPU memory 0.37 GB.
 - **Problem found:** first run started at loss 175 instead of ≈ ln(2000) = 7.6. Cause: after weight tying (task 37), the output layer used the embedding table, which nn.Embedding initializes with large values (std 1), so the untrained model was very confident and wrong. **Fix:** initialize token and position embeddings with std 0.02 (as in GPT models).
 - After the fix: loss 7.650 at step 1 → about 6.0 at step 100. Small ups and downs come from random batches.
+### Task 40: Locked training config
+
+- Added a `training` section to `configs/base.json`: AdamW, learning rate 0.0003, batch size 32, 10 epochs, gradient clipping 1.0, model selection by lowest validation loss. Locked in commit `2c703f4`.
+- Budget estimate (train ≈ 8× validation tokens, 256 new tokens per chunk, batch 32): character ~1,100 updates/epoch, small BPE ~740, large BPE ~530. From the smoke test, ~10 s per 100 updates → about 2 minutes per epoch for the character model.
+- Overfitting is controlled by evaluating on validation after every epoch and keeping the best epoch (same rule for all models). Test is not used for this choice.
 
 ## Daily entry template (copy once for each day you work on the project)
 
