@@ -171,6 +171,9 @@ For at least two hypotheses/questions:
 
 - Character tokenizer: unseen characters become <unk>, which slightly simplifies prediction. On validation the <unk> rate is negligible (en 0.013%, tr 0.004%, zh 0.070%).
 
+## Problems and changes
+- Initialization bug after weight tying: the initial loss was 175 instead of ≈ 7.6, because the tied output layer used the large default embedding initialization. Fixed by initializing embeddings with std 0.02. Found with a GPU smoke test (task 39).
+
 ## 10. Conclusion
 - One supported expectation + evidence:
 - One unsupported expectation or surprising result + evidence:

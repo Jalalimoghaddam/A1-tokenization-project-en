@@ -89,6 +89,8 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 | Asked Claude to explain weight tying, what "flexibility" means, how a shared table is used in two places, and whether it hurts training. | To decide whether to tie the embeddings. | Asked follow-up questions until I understood; chose tied weights myself; Claude provided the parameter formula, to be verified in task 38. |
 
 | Asked Claude for a script to count parameters and check the formula. | To fill the parameter table for the checkpoint. | Estimated the small-BPE total first; ran the script on mltgpu; formula matched for all three models. |
+## 2026-12-14
+| Asked Claude for a GPU smoke test and why the initial loss was 175 instead of 7.6. | To check that training works on the GPU before the real runs. | I identified that weight tying was the change since the last correct test; Claude explained the initialization cause and the fix; I re-ran the test on mltgpu. |
 
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.

@@ -370,6 +370,15 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Interpretation note: the character model is ~1.9× the small-BPE model (because of ~9,200 Chinese characters), but the Transformer part is identical in all models; extra parameters are only in the token table.
 - My estimate before running: first only the embedding (512,000); with the fixed part ≈ 2.2 million.
 
+## 2026-12-14
+### Task 39: GPU smoke test
+
+- Added `src/batching.py` (`encode_and_pack`: encode, add EOS, pack, cut into 257-token chunks overlapping by one token, pad the last chunk) and `scripts/smoke_test.py` (small BPE, 1,000 train sentences per language, batch 16, AdamW lr 3e-4, 100 updates).
+- Checked GPUs with `nvidia-smi` (all four free); ran with `CUDA_VISIBLE_DEVICES=2 python3 -m scripts.smoke_test`.
+- Device: cuda, NVIDIA GeForce GTX 1080 Ti. 100 updates in 4.9 s; max GPU memory 0.37 GB.
+- **Problem found:** first run started at loss 175 instead of ≈ ln(2000) = 7.6. Cause: after weight tying (task 37), the output layer used the embedding table, which nn.Embedding initializes with large values (std 1), so the untrained model was very confident and wrong. **Fix:** initialize token and position embeddings with std 0.02 (as in GPT models).
+- After the fix: loss 7.650 at step 1 → about 6.0 at step 100. Small ups and downs come from random batches.
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]
