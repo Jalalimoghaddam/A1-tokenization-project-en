@@ -97,6 +97,16 @@
 | T7 | Error analysis | sentence, language, tokenization per model, sentence-level BPC per model | selected test sentences | 60 |
 
 
+### Weight tying (task 37)
+
+- Input and output embeddings are tied in all three models. Shared weights are counted once: total parameters = V × 257 + 1,645,568.
+
+### Training setup (task 40, config commit 2c703f4)
+
+- AdamW (lr 3e-4), batch size 32, gradient clipping 1.0, dropout 0.1, seed 1360, context length 256.
+- Budget: 10 epochs for each model (equal epochs). Validation loss is computed after every epoch; the epoch with the lowest validation loss is kept for evaluation. Test data is not used for model selection.
+- Identical for all three models except the vocabulary size.
+
 ## 3. Tokenization results
 | Language | Tokenizer | Vocabulary size | Total validation tokens | Tokens/sentence | Unicode characters/token |
 |---|---|---:|---:|---:|---:|
@@ -165,6 +175,9 @@ For at least two hypotheses/questions:
 - Context length is fixed in tokens (256), so BPE models see more underlying text per sequence than the character model.
 
 - Character tokenizer: unseen characters become <unk>, which slightly simplifies prediction. On validation the <unk> rate is negligible (en 0.013%, tr 0.004%, zh 0.070%).
+
+## Problems and changes
+- Initialization bug after weight tying: the initial loss was 175 instead of ≈ 7.6, because the tied output layer used the large default embedding initialization. Fixed by initializing embeddings with std 0.02. Found with a GPU smoke test (task 39).
 
 ## 10. Conclusion
 - One supported expectation + evidence:

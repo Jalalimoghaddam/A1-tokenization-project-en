@@ -344,6 +344,53 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - First mistake: I said 256 scores; corrected: 256 numbers go IN, vocab_size scores come OUT. Also: nn.Linear(in, out) — the order matters.
 - The model is complete but untrained.
 
+## 2026-12-13
+
+### Task 36: Target shift and padding-free loss
+
+- Added `src/loss.py`: `make_inputs_and_targets` (inputs = chunk[:, :-1], targets = chunk[:, 1:]) and `lm_loss` (cross-entropy with `ignore_index=0` for <pad>).
+- Added `scripts/test_loss.py`. Run: `python3 -m scripts.test_loss`.
+- Results: (1) shift correct; (2) untrained loss 7.538 vs. random guessing ln(2000) = 7.601; (3) loss with PAD targets = loss on real targets only (7.4739), so padding is excluded.
+- To get 256 inputs, chunks of 257 tokens are cut from the packed text.
+- I first answered that PAD should be penalized; corrected: PAD positions are ignored completely (a penalty would also train on them).
+
+
+### Task 37: Weight tying
+
+- Decision: tie the input embedding and the output layer (one shared V × 256 table), for all three models. Added `"tie_weights": true` to `configs/base.json` and a `tie_weights` option in `LanguageModel`.
+- Reasons: small training data; many rare tokens (e.g. Chinese characters) get learning signal from both input and output; fewer parameters; smaller size differences between the three models. Research on LMs (Press & Wolf, 2017) reports that tying usually helps or does not hurt.
+- Limitation: less flexibility, because one table must serve both reading and predicting.
+- Parameter formula (shared weights counted once): total = V × 257 + 1,645,568 (V × 256 shared table + V output bias + identical non-vocabulary part). To verify with code in task 38.
+
+### Task 38: Parameter counts
+
+- Added `scripts/param_counts.py`. Run: `python3 -m scripts.param_counts`. Output: `outputs/tables/param_counts.csv`.
+- Results: character 4,072,933; small BPE 2,159,568; large BPE 4,215,568. The formula from task 37 matched all three.
+- Vocabulary-dependent share: character 59.6%, small BPE 23.8%, large BPE 61.0%.
+- Interpretation note: the character model is ~1.9× the small-BPE model (because of ~9,200 Chinese characters), but the Transformer part is identical in all models; extra parameters are only in the token table.
+- My estimate before running: first only the embedding (512,000); with the fixed part ≈ 2.2 million.
+
+## 2026-12-14
+### Task 39: GPU smoke test
+
+- Added `src/batching.py` (`encode_and_pack`: encode, add EOS, pack, cut into 257-token chunks overlapping by one token, pad the last chunk) and `scripts/smoke_test.py` (small BPE, 1,000 train sentences per language, batch 16, AdamW lr 3e-4, 100 updates).
+- Checked GPUs with `nvidia-smi` (all four free); ran with `CUDA_VISIBLE_DEVICES=2 python3 -m scripts.smoke_test`.
+- Device: cuda, NVIDIA GeForce GTX 1080 Ti. 100 updates in 4.9 s; max GPU memory 0.37 GB.
+- **Problem found:** first run started at loss 175 instead of ≈ ln(2000) = 7.6. Cause: after weight tying (task 37), the output layer used the embedding table, which nn.Embedding initializes with large values (std 1), so the untrained model was very confident and wrong. **Fix:** initialize token and position embeddings with std 0.02 (as in GPT models).
+- After the fix: loss 7.650 at step 1 → about 6.0 at step 100. Small ups and downs come from random batches.
+### Task 40: Locked training config
+
+- Added a `training` section to `configs/base.json`: AdamW, learning rate 0.0003, batch size 32, 10 epochs, gradient clipping 1.0, model selection by lowest validation loss. Locked in commit `2c703f4`.
+- Budget estimate (train ≈ 8× validation tokens, 256 new tokens per chunk, batch 32): character ~1,100 updates/epoch, small BPE ~740, large BPE ~530. From the smoke test, ~10 s per 100 updates → about 2 minutes per epoch for the character model.
+- Overfitting is controlled by evaluating on validation after every epoch and keeping the best epoch (same rule for all models). Test is not used for this choice.
+
+### Task 41: Training loop
+
+- Added `src/tokenizer_io.py` (same interface for all three tokenizers) and `scripts/train.py`. Run: `CUDA_VISIBLE_DEVICES=<free GPU> python3 -m scripts.train --tokenizer {char,bpe_small,bpe_large}`.
+- Each epoch: shuffle train chunks (seed + epoch number), batches of 32, loss → backward → gradient clipping → step; train loss logged every 100 updates; after the epoch: validation loss on all validation chunks (token-weighted average, padding excluded), a row in `metrics.csv`, a resumable checkpoint (epoch, updates, model, optimizer, best valid loss), and `best_model.pt` if validation loss improved. The exact config is saved as `config.json` in the run folder.
+- Output folder: `outputs/runs/<tokenizer>/` (log.txt, metrics.csv, config.json, checkpoint.pt, best_model.pt).
+- Test run (small BPE, 2,000 sentences per language): epoch 1 → valid loss 6.505; resumed for epoch 2 → valid loss 6.232, updates continued from 31 to 62.
+- Fixes during testing: `torch.load(..., weights_only=True)` (removes a FutureWarning); per-epoch shuffle seed, so a resumed run uses the same order as an uninterrupted run.
 
 ## Daily entry template (copy once for each day you work on the project)
 
