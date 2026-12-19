@@ -96,6 +96,9 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 | Asked Claude for a training loop with validation, logging and resumable checkpoints, and to explain what a checkpoint must contain. | To train the three models with the locked config. | Ran a short test and a resume test on mltgpu; Claude found and fixed a shuffle-on-resume issue and a torch.load warning. |
 
+## 2026-12-19
+| Asked Claude how to run training in the background, whether parallel training on different GPUs is fair, and for a learning-curve plot. | To train the three models and plot the curves. | Decided myself that the GPU only affects speed; started and monitored the runs on mltgpu; explained myself why validation loss is below training loss. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

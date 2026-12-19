@@ -392,6 +392,24 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Test run (small BPE, 2,000 sentences per language): epoch 1 → valid loss 6.505; resumed for epoch 2 → valid loss 6.232, updates continued from 31 to 62.
 - Fixes during testing: `torch.load(..., weights_only=True)` (removes a FutureWarning); per-epoch shuffle seed, so a resumed run uses the same order as an uninterrupted run.
 
+## 2026-12-19
+
+### Tasks 42–45: Training the three models
+
+- Trained all three models at the same time on three identical GPUs (GTX 1080 Ti, GPUs 1–3) with `nohup` (training continues if SSH disconnects). The GPU only changes speed, not results.
+  - `CUDA_VISIBLE_DEVICES=<gpu> nohup python3 -m scripts.train --tokenizer <name> > outputs/nohup_<name>.txt 2>&1 &`
+- All three: 10 epochs, locked config (commit 2c703f4).
+- Character: 10,970 updates (~1,097/epoch; my estimate was ~1,093), final valid loss 2.493, ~68 s/epoch.
+- Small BPE: 7,420 updates (~742/epoch), final valid loss 3.734.
+- Large BPE: ~5,260 updates (~526/epoch), final valid loss ~5.0.
+- Validation loss improved in every epoch for all three models, so the best model is epoch 10 in all cases.
+- Loss per token is not comparable across tokenizers (larger tokens are harder to predict per token, but there are fewer of them); BPC is needed.
+
+### Task 46: Learning curves
+
+- Added `scripts/plot_curves.py` → `outputs/figures/learning_curves.png` (one panel per model, x = number of updates).
+- Observations: (1) all curves still decreasing at the end, especially large BPE → models are probably undertrained; equal epochs give large BPE the fewest updates (limitation from task 12). (2) Validation loss is below training loss for character and small BPE, because training loss is an average over the whole epoch (including early, worse steps) and dropout is on during training. (3) In large BPE, training loss falls below validation loss after ~4,200 updates: possibly an early sign of overfitting in the model with the most parameters (uncertain).
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

@@ -82,9 +82,11 @@ Validation set. Characters counted in the original text (spaces included); no EO
 
 
 ## Preliminary curve
-- Curve type (training/validation loss):
-- Figure file path:
-- Run settings and number of updates at this point:
+## Preliminary curve
+- Curve type (training/validation loss): training loss (epoch average) and validation loss vs. number of updates, one panel per model
+- Figure file path: `outputs/figures/learning_curves.png`
+- Run settings and number of updates at this point: locked config (commit 2c703f4), 10 epochs each; character 10,970 updates, small BPE 7,420, large BPE ~5,260. All validation losses still decreasing at epoch 10.
+
 
 ## An interesting observation so far
 - Direct observation: with small BPE, Chinese needs more tokens (410,358) than with the character tokenizer (368,266); characters per token is 0.897, below 1.
