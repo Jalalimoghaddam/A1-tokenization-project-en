@@ -3,10 +3,10 @@
 > The checkpoint should document expectations and preliminary observations before final analysis. Record the actual preparation/update date and include only results that were available at that stage.
 
 ## Details
-- Actual preparation/update date: YYYY-MM-DD
-- Submission status and any instructor guidance:
-- Code version / commit:
-- Data or experiments actually run by this date:
+- Actual preparation/update date: 2026-12-19
+- Submission status and any instructor guidance: prepared after the official checkpoint date (2026-09-30); submitted late together with the course's revised schedule. No instructor feedback received.
+- Code version / commit: `928fe29` (training config locked in `2c703f4`)
+- Data or experiments actually run by this date: three tokenizers trained on train only (character 9,445; small BPE 2,000; large BPE 10,000; leakage check passed); tokenizer statistics and examples on validation; three language models trained for 10 epochs each with identical architecture and config. **No test data has been read.** No BPC evaluation yet.
 
 ## Current choices
 
@@ -19,7 +19,7 @@
 Note (2026-11-27): The vocabulary-size problem from task 11 (9,442 distinct characters) was solved with byte-level BPE, which starts from 256 bytes instead of all characters.
 
 ## Predictions before final results
-1. 1. Expectation (2026-10-10): In the shared BPE vocabulary, Chinese will receive a smaller share of tokens than English and Turkish.
+1. Expectation (2026-10-10): In the shared BPE vocabulary, Chinese will receive a smaller share of tokens than English and Turkish.
    - Reason: Chinese has a very large number of distinct characters, so each character pair occurs less often, and BPE merges the most frequent pairs first. English should benefit most, because frequent words like "the" have few forms and repeat often.
    - What result would support or contradict it? Supported if the vocabulary-allocation analysis assigns fewer tokens to Chinese than to English and Turkish, in both BPE sizes. Contradicted if Chinese gets a similar or larger share.
    - Note: Vocabulary share and sequence length may not point in the same direction. Chinese sentences contain fewer characters, so they might still be short in tokens.
@@ -29,10 +29,10 @@ Note (2026-11-27): The vocabulary-size problem from task 11 (9,442 distinct char
    - What result would support or contradict it? Supported if Turkish has the highest "Unicode characters per token" on validation under large BPE (task 28). Contradicted if English or Chinese is higher.
    - Note: Turkish words have many different forms, so each full form is rare. BPE may learn suffixes like "ler" instead of whole words, which would make Turkish tokens shorter.
 
-3. 3. Expectation (2026-11-08): The small-BPE model will get the lowest (best) test BPC overall.
+3. Expectation (2026-11-08): The small-BPE model will get the lowest (best) test BPC overall.
    - Reason: With a smaller vocabulary, the model chooses among fewer possible tokens at each step (e.g. 2,000 instead of 10,000), so each prediction is easier.
    - What result would support or contradict it? Supported if the small-BPE model has the lowest overall test BPC (task 54). Contradicted if the character or large-BPE model is lower.
-   -    - Note: A smaller vocabulary also means shorter tokens, so the model must make more predictions per sentence. I expect the easier individual steps to matter more than the larger number of steps.
+   -  Note: A smaller vocabulary also means shorter tokens, so the model must make more predictions per sentence. I expect the easier individual steps to matter more than the larger number of steps.
 
 ## Preliminary model parameter counts
 | Model | Total parameters | Input embedding | Output vocabulary layer | Tied weights? | Exact or estimated? |
@@ -43,7 +43,7 @@ Note (2026-11-27): The vocabulary-size problem from task 11 (9,442 distinct char
 
 Total = V × 257 + 1,645,568. The non-vocabulary part (position table, 2 Transformer blocks, final LayerNorm: 1,645,568) is identical in all three models. Shared weights are counted once. Source: `outputs/tables/param_counts.csv`.
 
-## Tokenization examples
+
 ## Tokenization examples
 Validation sentences, chosen from short candidates (30–60 characters) shown by `python3 -m scripts.show_examples`. Tokens are separated by " | "; a leading space belongs to the token. "�" is a byte fragment of a Chinese character that was not merged.
 
@@ -81,11 +81,11 @@ Validation sentences, chosen from short candidates (30–60 characters) shown by
 Validation set. Characters counted in the original text (spaces included); no EOS added. Source: `outputs/tables/tokenizer_stats.csv`.
 
 
-## Preliminary curve
+
 ## Preliminary curve
 - Curve type (training/validation loss): training loss (epoch average) and validation loss vs. number of updates, one panel per model
 - Figure file path: `outputs/figures/learning_curves.png`
-- Run settings and number of updates at this point: locked config (commit 2c703f4), 10 epochs each; character 10,970 updates, small BPE 7,420, large BPE ~5,260. All validation losses still decreasing at epoch 10.
+- Run settings and number of updates at this point: locked config (commit 2c703f4), 10 epochs each; character 10,970 updates, small BPE 7,420, large BPE 5,260. All validation losses still decreasing at epoch 10.
 
 
 ## An interesting observation so far
@@ -106,12 +106,12 @@ Validation set. Characters counted in the original text (spaces included); no EO
 
 | Template section | Produced by task(s) | Status |
 |---|---|---|
-| Current choices (vocabulary sizes) | 11 | Not started |
-| Predictions | 10 | 1 drafted (2026-10-10) |
-| Parameter counts | 37, 38 | Not started |
-| Tokenization examples | 29 | Not started |
-| Tokenizer statistics | 28 | Not started |
-| Preliminary curve | 46 | Not started |
-| Interesting observation | 30, 46 | Candidates from data inspection (task 04): Chinese has ~2× as many sentences for the same character count; English is Simple English Wikipedia |
-| Question for final experiments | 10, 30 | Not started |
+| Current choices (vocabulary sizes) | 11, 25, 26 | Done |
+| Predictions | 10 | Done (3 predictions) |
+| Parameter counts | 37, 38 | Done |
+| Tokenization examples | 29 | Done |
+| Tokenizer statistics | 28 | Done |
+| Preliminary curve | 46 | Done |
+| Interesting observation | 28, 30 | Done (Chinese small BPE) |
+| Question for final experiments | 30 | Done |
 

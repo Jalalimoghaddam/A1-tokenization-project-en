@@ -401,7 +401,7 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - All three: 10 epochs, locked config (commit 2c703f4).
 - Character: 10,970 updates (~1,097/epoch; my estimate was ~1,093), final valid loss 2.493, ~68 s/epoch.
 - Small BPE: 7,420 updates (~742/epoch), final valid loss 3.734.
-- Large BPE: ~5,260 updates (~526/epoch), final valid loss ~5.0.
+- Large BPE: 5,260 updates (~526/epoch), final valid loss 5.011.
 - Validation loss improved in every epoch for all three models, so the best model is epoch 10 in all cases.
 - Loss per token is not comparable across tokenizers (larger tokens are harder to predict per token, but there are fewer of them); BPC is needed.
 
@@ -409,6 +409,10 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 
 - Added `scripts/plot_curves.py` → `outputs/figures/learning_curves.png` (one panel per model, x = number of updates).
 - Observations: (1) all curves still decreasing at the end, especially large BPE → models are probably undertrained; equal epochs give large BPE the fewest updates (limitation from task 12). (2) Validation loss is below training loss for character and small BPE, because training loss is an average over the whole epoch (including early, worse steps) and dropout is on during training. (3) In large BPE, training loss falls below validation loss after ~4,200 updates: possibly an early sign of overfitting in the model with the most parameters (uncertain).
+### Task 47: Checkpoint completed
+
+- Filled in the Details section (commit 928fe29; no test data read; no BPC yet) and updated the evidence status table. Fixed duplicated headings and numbering.
+- All eight checkpoint items are complete.
 
 ## Daily entry template (copy once for each day you work on the project)
 

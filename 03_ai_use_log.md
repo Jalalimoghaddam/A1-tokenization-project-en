@@ -98,6 +98,7 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 
 ## 2026-12-19
 | Asked Claude how to run training in the background, whether parallel training on different GPUs is fair, and for a learning-curve plot. | To train the three models and plot the curves. | Decided myself that the GPU only affects speed; started and monitored the runs on mltgpu; explained myself why validation loss is below training loss. |
+| Asked Claude to review my completed checkpoint template. | To check that all required items are present and correctly formatted. | Fixed formatting issues and an approximate number myself; checkpoint contains only results available before final evaluation. |
 
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
