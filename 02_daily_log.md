@@ -414,6 +414,16 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Filled in the Details section (commit 928fe29; no test data read; no BPC yet) and updated the evidence status table. Fixed duplicated headings and numbering.
 - All eight checkpoint items are complete.
 
+
+## 2026-12-24
+
+### Task 50: BPC definition
+
+- Worked out the formula with a small example ("the cat"): total loss / characters, then nats → bits (÷ ln 2). Lower is better.
+- Decision: EOS targets excluded from the numerator (not a character of the original text; consistent with task 28 and the metadata character counts). Padding never included. Overall BPC = total bits / total characters.
+- Definition written in 04_final_report_outline.md.
+
+
 ## Daily entry template (copy once for each day you work on the project)
 
 ### YYYY-MM-DD — [short title]

@@ -100,6 +100,9 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 | Asked Claude how to run training in the background, whether parallel training on different GPUs is fair, and for a learning-curve plot. | To train the three models and plot the curves. | Decided myself that the GPU only affects speed; started and monitored the runs on mltgpu; explained myself why validation loss is below training loss. |
 | Asked Claude to review my completed checkpoint template. | To check that all required items are present and correctly formatted. | Fixed formatting issues and an approximate number myself; checkpoint contains only results available before final evaluation. |
 
+## 2026-12-24
+| Asked Claude to explain BPC step by step with a small example and to help decide how to treat EOS. | To define the evaluation measure precisely before testing. | Calculated the example myself; chose to exclude EOS targets; Claude helped word the formal definition. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.

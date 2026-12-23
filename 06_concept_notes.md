@@ -92,4 +92,12 @@
 - Attention: like students in a row who can only ask the students on their LEFT; each token decides which earlier tokens to listen to most. The first token in a chunk can only see itself, so it is the hardest to predict. With packing, the first token of a sentence can see the previous sentence if it is in the same chunk.
 - Output layer: one score per vocabulary token (character 9,445; small BPE 2,000; large BPE 10,000), so a bigger vocabulary means a bigger output layer (parameter counts in task 38).
 - Loss: training pushes the probability of the correct next token towards 100%. BPC (later) is built from this loss, normalised per character.
+
+## 9. BPC (task 50)
+
+- Loss per token is not comparable across tokenizers (short steps vs. long steps). BPC = total loss on a text / number of characters of that text: the "total time for the whole route".
+- PyTorch loss is in nats (natural log). bits = nats / ln 2 (≈ 0.693). One bit = one yes/no question.
+- EOS targets are excluded from the numerator, because EOS is not a character of the original text.
+
+
 </div>

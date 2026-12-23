@@ -107,6 +107,17 @@
 - Budget: 10 epochs for each model (equal epochs). Validation loss is computed after every epoch; the epoch with the lowest validation loss is kept for evaluation. Test data is not used for model selection.
 - Identical for all three models except the vocabulary size.
 
+### BPC definition (task 50)
+
+BPC = (sum of negative log-likelihood, in nats, over all scored target tokens) / (ln 2 × number of Unicode code points in the original text)
+
+- Numerator: the model's loss on every target token that is part of the text. **Targets equal to <eos> are excluded**, because EOS is not a character of the original text. Predictions made *from* an EOS (the first token of the next sentence) are included. Padding targets are never included.
+- Denominator: number of Unicode code points in the original sentences, spaces and punctuation included, newlines not included (the same counting as metadata.json and the tokenizer statistics).
+- Overall BPC = total bits over all three languages / total characters over all three languages (not the mean of the three language BPCs).
+- Why it is fair: the denominator is the same text for all three models, so BPC does not depend on how many tokens a tokenizer produces.
+- Limitation: the models are not scored on predicting sentence ends; all three models have exactly the same number of EOS targets, so the comparison is not affected.
+- Example: "the cat" (7 characters). Character model 7 tokens × 2 nats = 14; BPE 2 tokens × 5 nats = 10. Per character: 2.0 vs 1.43 nats → 2.89 vs 2.06 bits. The BPE model is better although its loss per token is higher.
+
 ## 3. Tokenization results
 | Language | Tokenizer | Vocabulary size | Total validation tokens | Tokens/sentence | Unicode characters/token |
 |---|---|---:|---:|---:|---:|
