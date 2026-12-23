@@ -423,6 +423,19 @@ Output: `requirements.txt` added; Environment section added to `README.md`.
 - Decision: EOS targets excluded from the numerator (not a character of the original text; consistent with task 28 and the metadata character counts). Padding never included. Overall BPC = total bits / total characters.
 - Definition written in 04_final_report_outline.md.
 
+### Task 51: BPC on validation
+
+- Added `scripts/evaluate_bpc.py` (loads `best_model.pt` of each run; per-language and overall BPC; EOS and PAD targets excluded; test only with `--split test --allow-test`). Run: `CUDA_VISIBLE_DEVICES=<gpu> python3 -m scripts.evaluate_bpc --split valid`. Output: `outputs/tables/bpc_valid.csv`.
+- Checks: (1) denominator equals metadata.json character counts (assert); (2) scored tokens = tokenizer token count from task 28 minus 1 (the first token of each language stream has no context), so EOS targets were excluded correctly; (3) character-model overall BPC 3.648, close to my estimate from the training loss (2.49 / ln 2 ≈ 3.6).
+
+| Model | English | Turkish | Chinese | Overall |
+|---|---:|---:|---:|---:|
+| character | 2.250 | 2.281 | 6.413 | 3.648 |
+| small BPE | 2.120 | 2.168 | 6.820 | 3.703 |
+| large BPE | 2.052 | 2.122 | 6.438 | 3.537 |
+
+- Preliminary (validation only): small BPE is better than character for English and Turkish but worse for Chinese → the direction of the tokenizer effect differs between languages. Consistent with the checkpoint observation, but not a proven cause.
+
 
 ## Daily entry template (copy once for each day you work on the project)
 

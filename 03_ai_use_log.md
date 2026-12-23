@@ -103,6 +103,10 @@ This log records what I asked AI, why I asked, and how I used or checked the res
 ## 2026-12-24
 | Asked Claude to explain BPC step by step with a small example and to help decide how to treat EOS. | To define the evaluation measure precisely before testing. | Calculated the example myself; chose to exclude EOS targets; Claude helped word the formal definition. |
 
+| I worked out the BPC formula from a small example and decided to exclude EOS targets; I used Claude to explain nats vs. bits and to help word the formal definition. | To define the evaluation measure before testing. | My own definition and EOS decision in 04_final_report_outline.md. |
+
+| I used Claude to draft the BPC evaluation script from my definition. | I needed help with the PyTorch implementation. | Before running, I estimated the character-model BPC (~3.6) from the training loss; I ran it on mltgpu, compared the result with my estimate, and interpreted the Chinese result in relation to my checkpoint question. |
+
 ## Rules for future entries
 - Add a row whenever AI affects understanding, debugging, coding, analysis, or writing.
 - If AI suggests code, record what you actually used, changed, or rejected.
